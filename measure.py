@@ -124,9 +124,17 @@ def _count_holes(shape) -> tuple[int, int]:
         p_in = gp_Pnt(p_wall.X()-rn[0]*eps, p_wall.Y()-rn[1]*eps, p_wall.Z()-rn[2]*eps)
         classifier.Perform(p_in, 1e-6)
         if classifier.State() == TopAbs_OUT:
-            key = (round(loc.X(), 2), round(loc.Y(), 2),
-                   round(abs(dr.X()), 2), round(abs(dr.Y()), 2), round(abs(dr.Z()), 2),
-                   round(radius, 2))
+            # Дедуп по оси отверстия, инвариантно к её ориентации: основание
+            # перпендикуляра из начала координат на ось (foot) уникально для
+            # прямой и не зависит от того, какую точку на оси вернул OCC.
+            # (Старый ключ из loc.X/Y схлопывал параллельные отверстия вдоль X/Y.)
+            p = (loc.X(), loc.Y(), loc.Z())
+            d = (dr.X(), dr.Y(), dr.Z())
+            t = p[0]*d[0] + p[1]*d[1] + p[2]*d[2]
+            foot = (p[0]-t*d[0], p[1]-t*d[1], p[2]-t*d[2])
+            key = (round(foot[0], 1), round(foot[1], 1), round(foot[2], 1),
+                   round(abs(d[0]), 2), round(abs(d[1]), 2), round(abs(d[2]), 2),
+                   round(radius, 1))
             if key not in seen:
                 seen.append(key)
                 n_holes += 1

@@ -89,6 +89,75 @@ def _bushing_flanged():
     return r.faces(">Z").workplane().hole(12)
 
 
+def _cutter(radius, height, pnt, direction):
+    """Цилиндр-резак из точки вдоль направления (явная ось — без путаницы плоскостей)."""
+    from cadquery import Solid, Vector
+    return cq.Workplane(obj=Solid.makeCylinder(radius, height, Vector(*pnt), Vector(*direction)))
+
+
+def _bracket_L():
+    # L-кронштейн: полка A 80×50×4 (Z0-4), полка B 4×50×60 (X0-4), 4 отверстия.
+    t, w = 4.0, 50.0
+    legA = cq.Workplane("XY").box(80, w, t, centered=(False, False, False))
+    legB = cq.Workplane("XY").box(t, w, 60, centered=(False, False, False))
+    r = legA.union(legB)
+    r = r.cut(_cutter(3.25, t + 2, (20, 25, -1), (0, 0, 1)))   # 2×Ø6.5 в полке A (ось Z)
+    r = r.cut(_cutter(3.25, t + 2, (60, 25, -1), (0, 0, 1)))
+    r = r.cut(_cutter(4.0, t + 2, (-1, 25, 25), (1, 0, 0)))    # 2×Ø8 в полке B (ось X)
+    r = r.cut(_cutter(4.0, t + 2, (-1, 25, 50), (1, 0, 0)))
+    return r
+
+
+def _bracket_sensor():
+    # Г-кронштейн под датчик: 70×45×40, t5, Ø18 в полке A, 2×Ø9 в полке B.
+    t, w = 5.0, 45.0
+    legA = cq.Workplane("XY").box(70, w, t, centered=(False, False, False))
+    legB = cq.Workplane("XY").box(t, w, 40, centered=(False, False, False))
+    r = legA.union(legB)
+    r = r.cut(_cutter(9.0, t + 2, (50, 22.5, -1), (0, 0, 1)))   # Ø18 под датчик
+    r = r.cut(_cutter(4.5, t + 2, (-1, 22.5, 2), (1, 0, 0)))    # 2×Ø9, межосевое 36
+    r = r.cut(_cutter(4.5, t + 2, (-1, 22.5, 38), (1, 0, 0)))
+    return r
+
+
+def _gear():
+    # Прямозубая шестерня: модуль 2, z=24 → Ø52 по вершинам, ширина 10, вал Ø8.
+    # Зубья — прямоугольные пазы по OD (силуэт); эвольвента не строится и не
+    # измеряется текущим измерителем (см. limitations статьи).
+    m, z, b = 2.0, 24, 10.0
+    tip_r = m * (z + 2) / 2          # 26
+    root_r = m * (z - 2.5) / 2       # 21.5
+    body = cq.Workplane("XY").circle(tip_r).extrude(b)
+    gap_w = math.pi * m / 2.0
+    for i in range(z):
+        ang = 360.0 / z * i
+        cutter = (cq.Workplane("XY").center(tip_r, 0)
+                  .box(2.0 * (tip_r - root_r), gap_w, b + 2, centered=(True, True, True))
+                  .rotate((0, 0, 0), (0, 0, 1), ang))
+        body = body.cut(cutter)
+    return body.faces(">Z").workplane().hole(8)
+
+
+def _enclosure():
+    # Корпус под плату (база, без съёмной крышки): внутр. 80×60×25, стенки 2.5,
+    # 4 стойки с Ø2.6, вырез USB (прямоуг.), Ø8 под питание.
+    L, W, H, wall = 85.0, 65.0, 27.5, 2.5
+    outer = cq.Workplane("XY").box(L, W, H, centered=(True, True, False))
+    pocket = (cq.Workplane("XY").box(L - 2 * wall, W - 2 * wall, H, centered=(True, True, False))
+              .translate((0, 0, wall)))
+    body = outer.cut(pocket)
+    bx, by = L / 2 - wall - 6, W / 2 - wall - 6
+    for sx in (-bx, bx):
+        for sy in (-by, by):
+            boss = cq.Workplane("XY").center(sx, sy).circle(3).extrude(4).translate((0, 0, wall))
+            body = body.union(boss)
+            body = body.cut(_cutter(1.3, H + 2, (sx, sy, -1), (0, 0, 1)))   # Ø2.6 сквозь
+    body = body.cut(_cutter(4.0, 2 * wall + 2, (L / 2 - wall - 1, 0, H / 2), (1, 0, 0)))  # Ø8 питание
+    usb = (cq.Workplane("XY").center(0, W / 2 - wall / 2)
+           .box(12, wall * 2, 11, centered=(True, True, True)).translate((0, 0, H / 2)))
+    return body.cut(usb)
+
+
 BUILDERS = {
     "smoke-cube": _cube,
     "P-01": _plate_p01,
@@ -99,6 +168,10 @@ BUILDERS = {
     "A-flange": _flange_a,
     "A-gasket": _gasket,
     "A-bushing-flanged": _bushing_flanged,
+    "A-bracket-L": _bracket_L,
+    "A-bracket-sensor": _bracket_sensor,
+    "A-gear": _gear,
+    "A-enclosure": _enclosure,
 }
 
 

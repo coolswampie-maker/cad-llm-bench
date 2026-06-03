@@ -28,6 +28,14 @@ def _measured(meas: dict, measure: str):
     if measure in ("bbox_x", "bbox_y", "bbox_z"):
         bb = meas.get("bbox_mm")
         return bb[{"bbox_x": 0, "bbox_y": 1, "bbox_z": 2}[measure]] if bb else None
+    if measure in ("bbox_min", "bbox_mid", "bbox_max"):
+        # Ориентационно-инвариантные габариты: отсортированные размеры bbox.
+        # Нужны для деталей, чью ориентацию модель выбирает свободно (кронштейны).
+        bb = meas.get("bbox_mm")
+        if not bb:
+            return None
+        s = sorted(bb)
+        return {"bbox_min": s[0], "bbox_mid": s[1], "bbox_max": s[2]}[measure]
     return None
 
 

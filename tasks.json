@@ -108,6 +108,57 @@
       {"name": "bore", "measure": "n_holes", "equals": 1, "critical": true}
     ]
   },
+  {
+    "id": "A-bracket-L", "category": "prismatic", "difficulty": "medium",
+    "input_type": "text", "status": "ready", "source": "blog/3d-model-kronshteyna",
+    "prompt": "Монтажный кронштейн, L-уголок. Полка A длиной 80 мм и полка B длиной 60 мм под прямым углом, ширина обеих 50 мм, толщина 4 мм. В полке A — два сквозных отверстия Ø6.5 под М6. В полке B — два сквозных отверстия Ø8 под М8.",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "holes", "measure": "n_holes", "equals": 4, "critical": true},
+      {"name": "extent_min", "measure": "bbox_min", "nominal": 50, "tol": 0.5, "critical": false},
+      {"name": "extent_mid", "measure": "bbox_mid", "nominal": 60, "tol": 0.5, "critical": false},
+      {"name": "extent_max", "measure": "bbox_max", "nominal": 80, "tol": 0.5, "critical": false}
+    ]
+  },
+  {
+    "id": "A-bracket-sensor", "category": "prismatic", "difficulty": "medium",
+    "input_type": "text", "status": "ready", "source": "blog/sozdat-3d-model-po-tekstu",
+    "prompt": "Г-образный кронштейн под датчик. Габариты 70×45×40 мм, толщина пластины 5 мм. В горизонтальной полке — сквозное отверстие Ø18 под корпус датчика. В вертикальной полке — два отверстия Ø9 под болт M8, межосевое расстояние 36 мм.",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "holes", "measure": "n_holes", "equals": 3, "critical": true},
+      {"name": "extent_min", "measure": "bbox_min", "nominal": 40, "tol": 0.5, "critical": false},
+      {"name": "extent_mid", "measure": "bbox_mid", "nominal": 45, "tol": 0.5, "critical": false},
+      {"name": "extent_max", "measure": "bbox_max", "nominal": 70, "tol": 0.5, "critical": false}
+    ]
+  },
+  {
+    "id": "A-gear", "category": "revolve", "difficulty": "hard",
+    "input_type": "text", "status": "ready", "source": "blog/3d-model-shesterni",
+    "prompt": "Прямозубая цилиндрическая шестерня. Модуль 2, число зубьев 24, угол зацепления 20°. Ширина венца 10 мм. Центральное отверстие Ø8 мм под вал.",
+    "note": "Измеритель надёжно проверяет габарит по вершинам (Ø52), ширину венца и валидность. Эвольвентный профиль зуба и центральный вал не верифицируются геометрически: прерванный зубьями OD ломает счётчик отверстий, а профиль зуба требует специальной метрологии (limitation статьи).",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "width", "measure": "bbox_min", "nominal": 10, "tol": 0.3, "critical": true},
+      {"name": "tip_dia", "measure": "bbox_max", "nominal": 52, "tol": 0.6, "critical": true}
+    ]
+  },
+  {
+    "id": "A-enclosure", "category": "prismatic", "difficulty": "hard",
+    "input_type": "text", "status": "ready", "source": "blog/3d-model-korpusa-pod-platu",
+    "prompt": "Корпус для электронной платы (без крышки). Внутренние габариты: длина 80, ширина 60, внутренняя высота 25 мм, толщина стенок и дна 2.5 мм. Четыре стойки в углах с отверстиями Ø2.6 под саморез M3. В одной длинной стенке прямоугольный вырез под USB-B 12×11 мм, в короткой стенке круглый вырез Ø8 под питание.",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "round_holes", "measure": "n_holes", "equals": 5, "critical": true},
+      {"name": "extent_min", "measure": "bbox_min", "nominal": 27.5, "tol": 0.5, "critical": false},
+      {"name": "extent_mid", "measure": "bbox_mid", "nominal": 65, "tol": 0.5, "critical": false},
+      {"name": "extent_max", "measure": "bbox_max", "nominal": 85, "tol": 0.5, "critical": false}
+    ]
+  },
 
   { "id": "R-01", "category": "revolve", "difficulty": "easy", "input_type": "text",
     "status": "needs_gost_values", "gost": "ГОСТ 7798",
