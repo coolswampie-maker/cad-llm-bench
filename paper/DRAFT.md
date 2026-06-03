@@ -305,6 +305,13 @@ script, and the runner are released under MIT with a Zenodo DOI; the protocol
 
 ---
 
+## Data and Code Availability
+
+The benchmark — tasks, golden reference STEP files, geometry measurement script,
+and runner — is released under MIT at
+<https://github.com/coolswampie-maker/cad-llm-bench> and archived on Zenodo:
+**DOI [10.5281/zenodo.20527237](https://doi.org/10.5281/zenodo.20527237)**.
+
 *Section 1 (full specification, task tables, metrics, protocol) — see
 [`SPEC.md`](../SPEC.md). Reference solutions — see `benchmarks/references/`.
 Run instructions — see [`RUNBOOK.md`](../RUNBOOK.md).*

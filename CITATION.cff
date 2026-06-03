@@ -6,6 +6,13 @@ authors:
   - family-names: Selezneva
     given-names: Daria
 license: MIT
+version: "0.1.0"
+date-released: "2026-06-03"
+doi: 10.5281/zenodo.20527237
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.20527237
+    description: "Zenodo archive (v0.1.0)"
 repository-code: "https://github.com/coolswampie-maker/cad-llm-bench"
 keywords:
   - LLM
