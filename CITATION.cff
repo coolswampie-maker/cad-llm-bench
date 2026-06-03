@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "CAD-LLM Benchmark: standard-grounded, tolerance-aware evaluation of LLM CAD generation"
+message: "If you use this benchmark or dataset, please cite it."
+type: dataset
+authors:
+  - family-names: Selezneva
+    given-names: Daria
+license: MIT
+repository-code: "https://github.com/REPLACE_ME/cad-llm-bench"
+keywords:
+  - LLM
+  - CAD
+  - benchmark
+  - CadQuery
+  - STEP
+  - GOST
+  - manufacturing tolerance
+  - on-premise
+abstract: >
+  The first CAD-LLM benchmark that verifies dimensional accuracy against national
+  standard tables (GOST/OST) under explicit tolerance pass/fail criteria, tests
+  batch generation from standard size series, and evaluates open-source vs
+  proprietary models for on-premise deployment. Each task is a concrete prompt, a
+  reference STEP file, and a geometry-based check script; evaluation is objective
+  (B-Rep measurement), with no LLM judge.
