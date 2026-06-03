@@ -72,6 +72,42 @@
       {"name": "holes", "measure": "n_holes", "equals": 5, "critical": true}
     ]
   },
+  {
+    "id": "A-flange", "category": "flange", "difficulty": "medium",
+    "input_type": "text", "status": "ready", "source": "blog/3d-model-flanca",
+    "prompt": "Переходной фланец. Наружный диаметр 130 мм, толщина 12 мм. Болтовая окружность Ø100 мм, на ней 6 отверстий диаметром 11 мм равномерно. По центру сквозное отверстие Ø50 мм. С одной стороны центрирующий бурт высотой 4 мм диаметром 70 мм.",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "outer_d", "measure": "outer_diameter", "nominal": 130, "tol": 0.1, "critical": true},
+      {"name": "height", "measure": "bbox_z", "nominal": 16, "tol": 0.2, "critical": true},
+      {"name": "holes", "measure": "n_holes", "equals": 7, "critical": true}
+    ]
+  },
+  {
+    "id": "A-gasket", "category": "flange", "difficulty": "easy",
+    "input_type": "text", "status": "ready", "source": "blog/3d-model-prokladki",
+    "prompt": "Кольцевая прокладка под фланец. Наружный диаметр 180 мм, внутренний (проход) 80 мм, толщина 2 мм. По болтовой окружности диаметром 150 мм равномерно расположены 8 отверстий диаметром 14 мм.",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "outer_d", "measure": "outer_diameter", "nominal": 180, "tol": 0.1, "critical": true},
+      {"name": "thickness", "measure": "bbox_z", "nominal": 2, "tol": 0.1, "critical": true},
+      {"name": "holes", "measure": "n_holes", "equals": 9, "critical": true}
+    ]
+  },
+  {
+    "id": "A-bushing-flanged", "category": "revolve", "difficulty": "medium",
+    "input_type": "text", "status": "ready", "source": "blog/3d-model-vtulki-prostavki",
+    "prompt": "Опорная втулка с буртом. Наружный диаметр Ø20, внутреннее сквозное отверстие Ø12, общая длина 25 мм. Бурт Ø26 высотой 4 мм с одного торца.",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "outer_d", "measure": "outer_diameter", "nominal": 26, "tol": 0.1, "critical": true},
+      {"name": "length", "measure": "bbox_z", "nominal": 25, "tol": 0.1, "critical": true},
+      {"name": "bore", "measure": "n_holes", "equals": 1, "critical": true}
+    ]
+  },
 
   { "id": "R-01", "category": "revolve", "difficulty": "easy", "input_type": "text",
     "status": "needs_gost_values", "gost": "ГОСТ 7798",
