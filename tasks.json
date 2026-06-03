@@ -1,93 +1,96 @@
 [
   {
-    "id": "smoke-cube",
-    "category": "primitive",
-    "difficulty": "trivial",
+    "id": "smoke-cube", "category": "primitive", "difficulty": "trivial",
+    "input_type": "text", "status": "ready",
     "prompt": "Куб 20×20×20 мм.",
-    "note": "Совпадает с заглушкой LLM_MODE=mock — используется для смоук-теста харнесса.",
-    "expected": {
-      "is_valid": true,
-      "n_solids": 1,
-      "bbox_mm": {
-        "x": {"nominal": 20, "tol": 0.5},
-        "y": {"nominal": 20, "tol": 0.5},
-        "z": {"nominal": 20, "tol": 0.5}
-      }
-    }
+    "note": "Совпадает с заглушкой LLM_MODE=mock — для смоук-теста харнесса.",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "x", "measure": "bbox_x", "nominal": 20, "tol": 0.1, "critical": true},
+      {"name": "y", "measure": "bbox_y", "nominal": 20, "tol": 0.1, "critical": true},
+      {"name": "z", "measure": "bbox_z", "nominal": 20, "tol": 0.1, "critical": true}
+    ]
   },
   {
-    "id": "plate-6-holes",
-    "category": "prismatic",
-    "difficulty": "easy",
-    "prompt": "Плоская пластина 100×60×8 мм. Шесть сквозных отверстий Ø6: по три вдоль каждой длинной стороны, с отступом 15 мм от краёв.",
-    "expected": {
-      "is_valid": true,
-      "n_solids": 1,
-      "n_holes": 6,
-      "bbox_mm": {
-        "x": {"nominal": 100, "tol": 0.6},
-        "y": {"nominal": 60, "tol": 0.6},
-        "z": {"nominal": 8, "tol": 0.4}
-      }
-    }
+    "id": "P-01", "category": "prismatic", "difficulty": "easy",
+    "input_type": "text", "status": "ready",
+    "prompt": "Прямоугольная пластина 100×60×8 мм. Четыре сквозных отверстия Ø6.6 (под болт M6) по углам, с отступом 12 мм от каждого края.",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "length", "measure": "bbox_x", "nominal": 100, "tol": 0.1, "critical": true},
+      {"name": "width", "measure": "bbox_y", "nominal": 60, "tol": 0.1, "critical": true},
+      {"name": "thickness", "measure": "bbox_z", "nominal": 8, "tol": 0.1, "critical": true},
+      {"name": "holes", "measure": "n_holes", "equals": 4, "critical": true}
+    ]
   },
   {
-    "id": "cylinder-30x50",
-    "category": "revolve",
-    "difficulty": "easy",
+    "id": "R-cyl", "category": "revolve", "difficulty": "easy",
+    "input_type": "text", "status": "ready",
     "prompt": "Сплошной цилиндр диаметром 30 мм и высотой 50 мм.",
-    "expected": {
-      "is_valid": true,
-      "n_solids": 1,
-      "outer_diameter": {"nominal": 30, "tol": 0.4},
-      "bbox_mm": {
-        "z": {"nominal": 50, "tol": 0.5}
-      }
-    }
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "diameter", "measure": "outer_diameter", "nominal": 30, "tol": 0.1, "critical": true},
+      {"name": "height", "measure": "bbox_z", "nominal": 50, "tol": 0.1, "critical": true}
+    ]
   },
   {
-    "id": "flange-4-bolt",
-    "category": "flange",
-    "difficulty": "medium",
-    "prompt": "Фланец: наружный диаметр 80 мм, толщина 10 мм, центральное сквозное отверстие Ø30, и 4 крепёжных отверстия Ø9 равномерно по болтовой окружности Ø60.",
-    "expected": {
-      "is_valid": true,
-      "n_solids": 1,
-      "n_holes": 5,
-      "outer_diameter": {"nominal": 80, "tol": 0.6},
-      "bbox_mm": {
-        "z": {"nominal": 10, "tol": 0.4}
-      }
-    }
-  },
-  {
-    "id": "bushing-16-8-20",
-    "category": "revolve",
-    "difficulty": "easy",
+    "id": "R-bushing", "category": "revolve", "difficulty": "easy",
+    "input_type": "text", "status": "ready",
     "prompt": "Дистанционная втулка: наружный диаметр 16 мм, внутреннее сквозное отверстие Ø8.2 мм, длина 20 мм.",
-    "expected": {
-      "is_valid": true,
-      "n_solids": 1,
-      "n_holes": 1,
-      "outer_diameter": {"nominal": 16, "tol": 0.4},
-      "bbox_mm": {
-        "z": {"nominal": 20, "tol": 0.5}
-      }
-    }
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "outer_d", "measure": "outer_diameter", "nominal": 16, "tol": 0.1, "critical": true},
+      {"name": "length", "measure": "bbox_z", "nominal": 20, "tol": 0.1, "critical": true},
+      {"name": "bore", "measure": "n_holes", "equals": 1, "critical": true}
+    ]
   },
   {
-    "id": "hex-nut-m10",
-    "category": "fastener",
-    "difficulty": "medium",
-    "prompt": "Шестигранная гайка М10: размер под ключ 17 мм, высота 8 мм, резьбовое отверстие представить как гладкое сквозное Ø10.",
-    "expected": {
-      "is_valid": true,
-      "n_solids": 1,
-      "n_holes": 1,
-      "across_flats": {"nominal": 17, "tol": 0.4},
-      "bbox_mm": {
-        "z": {"nominal": 8, "tol": 0.4}
-      }
-    }
-  }
+    "id": "R-hexnut", "category": "revolve", "difficulty": "medium",
+    "input_type": "text", "status": "ready",
+    "prompt": "Шестигранная гайка: размер под ключ 17 мм, высота 8 мм, сквозное гладкое отверстие Ø10 мм (резьбу представить гладким цилиндром).",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "across_flats", "measure": "across_flats", "nominal": 17, "tol": 0.1, "critical": true},
+      {"name": "height", "measure": "bbox_z", "nominal": 8, "tol": 0.1, "critical": true},
+      {"name": "bore", "measure": "n_holes", "equals": 1, "critical": true}
+    ]
+  },
+  {
+    "id": "F-bolt4", "category": "flange", "difficulty": "medium",
+    "input_type": "text", "status": "ready",
+    "prompt": "Фланец: наружный диаметр 80 мм, толщина 10 мм, центральное сквозное отверстие Ø30, и 4 крепёжных отверстия Ø9 равномерно по болтовой окружности Ø60.",
+    "checks": [
+      {"name": "valid", "measure": "is_valid", "equals": true, "critical": true},
+      {"name": "one_solid", "measure": "n_solids", "equals": 1, "critical": true},
+      {"name": "outer_d", "measure": "outer_diameter", "nominal": 80, "tol": 0.1, "critical": true},
+      {"name": "thickness", "measure": "bbox_z", "nominal": 10, "tol": 0.1, "critical": true},
+      {"name": "holes", "measure": "n_holes", "equals": 5, "critical": true}
+    ]
+  },
+
+  { "id": "R-01", "category": "revolve", "difficulty": "easy", "input_type": "text",
+    "status": "needs_gost_values", "gost": "ГОСТ 7798",
+    "prompt": "Болт M12×1.75×60 с шестигранной головкой по ГОСТ 7798.",
+    "note": "Заполнить checks из таблицы ГОСТ 7798: высота головки, размер под ключ, длина, Ø.",
+    "checks": [] },
+  { "id": "F-01", "category": "flange", "difficulty": "easy", "input_type": "table",
+    "status": "needs_gost_values", "gost": "ГОСТ 12820",
+    "prompt": "Фланец плоский приварной DN50 PN16 по ГОСТ 12820.",
+    "note": "Эталоны D, D1, D4, b, d0, n=4 — из таблицы ГОСТ 12820 (можно тянуть из backend/tables).",
+    "checks": [] },
+  { "id": "S-02", "category": "series", "difficulty": "easy", "input_type": "table",
+    "status": "needs_table", "gost": "ГОСТ 12820",
+    "prompt": "Сгенерируй серию фланцев DN15–DN100 PN16 по приложенной таблице ГОСТ 12820 (по одной модели на строку).",
+    "note": "Нужны: CSV-таблица типоразмеров + per-row checks.",
+    "checks": [] },
+  { "id": "D-01", "category": "drawing", "difficulty": "easy", "input_type": "drawing",
+    "status": "needs_drawing",
+    "prompt": "Построй 3D-модель по приложенному чертежу (2 вида: спереди + сечение, ступенчатый вал).",
+    "note": "Нужен реальный PNG/PDF чертежа + checks по его размерам. Вход чертежом харнесс пока не передаёт (см. TODO).",
+    "checks": [] }
 ]

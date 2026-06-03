@@ -1,72 +1,65 @@
-"""Объективная оценка результата по эталонной спеке задачи.
+"""Объективная оценка результата по списку проверок задачи.
 
-Каждая проверка — по геометрии готового STEP (через measurement.measure_step),
-без LLM-судьи и «на глаз». Балл задачи = доля пройденных проверок;
-full_pass = пройдены ВСЕ проверки (деталь годная по всем критериям).
+Каждая проверка сверяет измеренную величину (measurement.measure_step) с
+эталоном. Допуск по спеке: критические размеры ±0.1 мм, некритические ±0.5 мм —
+конкретные значения задаёт сама проверка (`tol`), а флаг `critical` решает,
+влияет ли провал на «in_tolerance».
 
-Формат спеки задачи (task["expected"]):
-    {
-      "is_valid": true,                       # замкнутое корректное тело
-      "n_solids": 1,                          # одно тело (не развалилась)
-      "n_holes": 6,                           # число сквозных отверстий
-      "outer_diameter": {"nominal": 80, "tol": 0.5},
-      "across_flats": {"nominal": 17, "tol": 0.3},
-      "bbox_mm": {                            # габариты по осям, мм
-        "x": {"nominal": 100, "tol": 0.5},
-        "y": {"nominal": 60,  "tol": 0.5},
-        "z": {"nominal": 8,   "tol": 0.3}
-      }
-    }
-Любой ключ необязателен — проверяется только то, что задано.
+Формат проверки в задаче (task["checks"][i]):
+    {"name": "outer_diameter", "measure": "outer_diameter",
+     "nominal": 165.0, "tol": 0.1, "critical": true}
+    {"name": "n_holes", "measure": "n_holes", "equals": 4, "critical": true}
+
+Поддерживаемые `measure`: is_valid, n_solids, n_holes, outer_diameter,
+across_flats, bbox_x, bbox_y, bbox_z.
+
+Итог по задаче:
+    body_valid    — тело корректно и одно (hard fail, если нет)
+    in_tolerance  — тело валидно И все КРИТИЧЕСКИЕ проверки пройдены
+    spec_score    — доля всех пройденных проверок
 """
 
 from __future__ import annotations
 
 
-def _approx(measured, nominal: float, tol: float) -> bool:
-    return measured is not None and abs(measured - nominal) <= tol
-
-
-def score_task(meas: dict | None, spec: dict) -> dict:
-    """Вернуть {checks, passed, total, score, full_pass}."""
-    checks: list[dict] = []
-
-    def add(name: str, ok: bool, detail: str = "") -> None:
-        checks.append({"check": name, "ok": bool(ok), "detail": detail})
-
-    if not meas or meas.get("error"):
-        add("built", False, (meas or {}).get("error", "нет замера"))
-        return {"checks": checks, "passed": 0, "total": 1, "score": 0.0, "full_pass": False}
-
-    if "is_valid" in spec:
-        add("is_valid", meas.get("is_valid") == spec["is_valid"], f"got={meas.get('is_valid')}")
-    if "n_solids" in spec:
-        add("n_solids", meas.get("n_solids") == spec["n_solids"], f"got={meas.get('n_solids')}")
-    if "n_holes" in spec:
-        add("n_holes", meas.get("n_holes") == spec["n_holes"], f"got={meas.get('n_holes')}")
-    if "outer_diameter" in spec:
-        od = spec["outer_diameter"]
-        add("outer_diameter", _approx(meas.get("outer_diameter"), od["nominal"], od["tol"]),
-            f"got={meas.get('outer_diameter')} exp={od['nominal']}±{od['tol']}")
-    if "across_flats" in spec:
-        af = spec["across_flats"]
-        add("across_flats", _approx(meas.get("across_flats"), af["nominal"], af["tol"]),
-            f"got={meas.get('across_flats')} exp={af['nominal']}±{af['tol']}")
-    if "bbox_mm" in spec:
+def _measured(meas: dict, measure: str):
+    if measure in ("is_valid", "n_solids", "n_holes", "outer_diameter", "across_flats"):
+        return meas.get(measure)
+    if measure in ("bbox_x", "bbox_y", "bbox_z"):
         bb = meas.get("bbox_mm")
-        for i, axis in enumerate("xyz"):
-            if axis in spec["bbox_mm"]:
-                exp = spec["bbox_mm"][axis]
-                val = bb[i] if bb else None
-                add(f"bbox_{axis}", _approx(val, exp["nominal"], exp["tol"]),
-                    f"got={val} exp={exp['nominal']}±{exp['tol']}")
+        return bb[{"bbox_x": 0, "bbox_y": 1, "bbox_z": 2}[measure]] if bb else None
+    return None
 
-    passed = sum(1 for c in checks if c["ok"])
+
+def _check(meas: dict, c: dict) -> dict:
+    val = _measured(meas, c["measure"])
+    if "equals" in c:
+        ok = (val == c["equals"])
+    elif "nominal" in c:
+        ok = val is not None and abs(val - c["nominal"]) <= c.get("tol", 0.1)
+    else:
+        ok = val is not None
+    return {"name": c["name"], "ok": bool(ok), "critical": c.get("critical", True),
+            "measure": c["measure"], "got": val}
+
+
+def score(meas: dict | None, checks: list[dict]) -> dict:
+    """Вернуть {checks, body_valid, in_tolerance, spec_score, passed, total}."""
     total = len(checks) or 1
+    if not meas or meas.get("error"):
+        return {"checks": [], "body_valid": False, "in_tolerance": False,
+                "spec_score": 0.0, "passed": 0, "total": total}
+
+    body_valid = bool(meas.get("is_valid")) and meas.get("n_solids") == 1
+    results = [_check(meas, c) for c in checks]
+    crit = [r for r in results if r["critical"]]
+    in_tol = body_valid and (all(r["ok"] for r in crit) if crit else True)
+    passed = sum(1 for r in results if r["ok"])
     return {
-        "checks": checks,
+        "checks": results,
+        "body_valid": body_valid,
+        "in_tolerance": in_tol,
+        "spec_score": round(passed / total, 3),
         "passed": passed,
-        "total": total,
-        "score": round(passed / total, 3),
-        "full_pass": passed == total,
+        "total": len(results),
     }
