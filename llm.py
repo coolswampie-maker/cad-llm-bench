@@ -1,12 +1,9 @@
-"""Контролируемый вызов модели для бенчмарка.
+"""Контролируемый вызов модели для бенчмарка (по режиму промпта).
 
-Строит ТОТ ЖЕ продакшн-промпт, что и НейроИнженер (SINGLE_MODEL_SYSTEM_PROMPT +
-build_single_model_context из llm_client — с подмешиванием рецептов), но делает
-СВОЙ вызов OpenRouter с фиксированными temperature/seed и возвращает токены
-(для стоимости). Продакшн-код не трогаем.
-
-Так бенчмарк меряет модель ровно в тех условиях, в которых она работает внутри
-продукта, но с воспроизводимым протоколом (temp 0.2, seed 42) и учётом стоимости.
+Собирает (system, user) через prompts.build_messages(mode, ...) и делает вызов
+OpenRouter с фиксированными temperature/seed, возвращая токены (для стоимости).
+mode="standard" — публичный нейтральный промпт (для статьи); mode="product" —
+продакшн-промпт НейроИнженера.
 """
 
 from __future__ import annotations
@@ -15,35 +12,21 @@ import os
 import sys
 from pathlib import Path
 
-_BACKEND = Path(__file__).resolve().parents[1] / "backend"
-if str(_BACKEND) not in sys.path:
-    sys.path.insert(0, str(_BACKEND))
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
 
-import llm_client as _lc  # noqa: E402
-
-
-def build_messages(prompt: str, correction_hint: str = "", prior_response: str = "") -> tuple[str, str]:
-    """Собрать (system, user) ровно как в продакшн-пути одиночной модели."""
-    msgs = [{"role": "user", "content": prompt}]
-    user_ctx = _lc.build_single_model_context(msgs, prompt, auto_improve=False)
-    if correction_hint and prior_response:
-        user_ctx += (
-            "\n\n## Предыдущая попытка отклонена\n\n"
-            f"Ошибка: {correction_hint}\n\nТвой прошлый ответ:\n---\n"
-            + prior_response.strip()[:4000]
-            + "\n---\n\nИсправь. Верни корректный <part-update>, ничего вне него."
-        )
-    return _lc.SINGLE_MODEL_SYSTEM_PROMPT, user_ctx
+import prompts  # noqa: E402
 
 
-def call(model: str, prompt: str, *, temperature: float = 0.2, seed: int | None = 42,
-         correction_hint: str = "", prior_response: str = "", timeout_s: float = 90.0) -> dict:
-    """Вернуть {text, prompt_tokens, completion_tokens, error}. Никогда не бросает."""
-    system, user = build_messages(prompt, correction_hint, prior_response)
+def call(model: str, prompt: str, *, mode: str = "standard", temperature: float = 0.2,
+         seed: int | None = 42, correction_hint: str = "", prior_response: str = "",
+         timeout_s: float = 90.0) -> dict:
+    """Вернуть {text, prompt_tokens, completion_tokens, error}. Не бросает."""
+    system, user = prompts.build_messages(mode, prompt, correction_hint, prior_response)
 
-    # Mock-режим: переиспользуем заглушку llm_client (куб 20мм) — для смоук-теста.
     if os.environ.get("LLM_MODE", "real").lower() == "mock":
-        return {"text": _lc._pick_mock_response(user, prompt),
+        return {"text": prompts.mock_response(mode, prompt),
                 "prompt_tokens": 0, "completion_tokens": 0, "error": None}
 
     api_key = os.getenv("OPENROUTER_API_KEY")
@@ -67,7 +50,7 @@ def call(model: str, prompt: str, *, temperature: float = 0.2, seed: int | None 
         "temperature": temperature,
     }
     if seed is not None:
-        kwargs["seed"] = seed  # OpenRouter прокинет провайдеру, если тот поддерживает
+        kwargs["seed"] = seed
     try:
         resp = client.chat.completions.create(**kwargs)
     except Exception as e:  # noqa: BLE001
