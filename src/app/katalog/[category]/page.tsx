@@ -54,8 +54,8 @@ export default async function CategoryPage({ params }: Params) {
           </div>
 
           <p className="mt-8 max-w-3xl text-sm leading-relaxed text-steel-500">
-            Наличие и сроки поставки уточняются на дату запроса. Стоимость сообщается
-            в коммерческом предложении с учётом объёма, формы поставки и условий отгрузки.
+            Наличие и сроки поставки уточняются на дату обращения. Стоимость зависит от объёма,
+            формы поставки и условий отгрузки — назовём её в разговоре.
           </p>
         </Container>
       </Section>
@@ -90,8 +90,8 @@ export default async function CategoryPage({ params }: Params) {
       )}
 
       <CtaBand
-        title={`Запросить коммерческое предложение: ${category.title.toLowerCase()}`}
-        text="Укажите марку, объём и требуемые сроки — подготовим предложение. К запросу можно приложить спецификацию."
+        title={`Уточнить наличие: ${category.title.toLowerCase()}`}
+        text="Назовите марку, объём и требуемые сроки — сообщим наличие, стоимость и срок отгрузки."
         primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
       />
     </>

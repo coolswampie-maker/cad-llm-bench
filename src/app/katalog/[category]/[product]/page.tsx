@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!product) return {};
 
   return pageMeta({
-    title: product.seoTitle ?? `${product.title} — купить оптом, цена по запросу | Доктор Баббит`,
+    title: product.seoTitle ?? `${product.title} — купить оптом, наличие и цена | Доктор Баббит`,
     description: clampDescription(product.seoDescription ?? product.summary),
     path: `/katalog/${product.category}/${product.slug}/`,
   });

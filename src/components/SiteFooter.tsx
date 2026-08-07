@@ -142,7 +142,7 @@ export function SiteFooter() {
             {inn && <span className="ml-3">ИНН {inn}</span>}
             {ogrn && <span className="ml-3">ОГРН {ogrn}</span>}
           </p>
-          <p>Цены на сайте не публикуются — стоимость сообщается в коммерческом предложении.</p>
+          <p>Цены на сайте не публикуются — стоимость уточняется по телефону.</p>
         </div>
       </Container>
     </footer>
