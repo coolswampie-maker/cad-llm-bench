@@ -5,7 +5,7 @@ import { company } from '~/content/company';
  * SITE_URL нужен для canonical, sitemap.xml и микроразметки —
  * задайте реальный домен в .env перед публикацией.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://doctor-babbit.ru').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dr-babbit.ru').replace(/\/$/, '');
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export const SITE_NAME = company.shortName;

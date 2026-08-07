@@ -34,9 +34,11 @@ jobs:
 
       - name: Сборка статики
         env:
-          # Домен сайта. Замените на свой или задайте переменную в настройках репозитория.
-          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://doctor-babbit.ru' }}
-          # Для публикации на <логин>.github.io/<репозиторий> задайте переменную BASE_PATH
+          # Домен сайта. При смене домена достаточно задать переменную SITE_URL
+          # в Settings → Secrets and variables → Actions → Variables.
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://dr-babbit.ru' }}
+          # Пусто для собственного домена. Заполняется только при публикации
+          # на <логин>.github.io/<репозиторий>.
           NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH }}
         run: npm run build
 
