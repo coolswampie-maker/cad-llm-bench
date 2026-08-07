@@ -98,10 +98,11 @@ export const photoSlots = {
     brief: 'Основной кадр: склад компании со стеллажами и продукцией либо крупный план чушек баббита',
     ratio: '21/9',
   },
-  warehouseBuilding: {
-    name: 'sklad-zdanie',
-    brief: 'Здание склада снаружи, общий план',
+  warehouseGeneral: {
+    name: 'sklad-obshchiy-vid',
+    brief: 'Общий вид склада: стеллажи, паллеты с продукцией, ворота',
     ratio: '3/2',
+    alternates: ['sklad-zdanie'],
   },
   warehouseRacks: {
     name: 'sklad-stellazhi',
@@ -113,10 +114,11 @@ export const photoSlots = {
     brief: 'Погрузка продукции, работа погрузчика',
     ratio: '3/2',
   },
-  warehousePacking: {
-    name: 'sklad-upakovka',
-    brief: 'Упаковка и маркировка партии перед отгрузкой',
+  warehouseIntake: {
+    name: 'sklad-priemka',
+    brief: 'Приёмка и учёт партии, подготовка к отгрузке',
     ratio: '3/2',
+    alternates: ['sklad-upakovka'],
   },
   babbitIngots: {
     name: 'babbit-chushki',
@@ -128,9 +130,29 @@ export const photoSlots = {
     brief: 'Работа с материалом: расплав, разливка или подготовка шихты',
     ratio: '4/3',
   },
+  babbitCrucible: {
+    name: 'babbit-tigel',
+    brief: 'Тигель с расплавом в печи — подготовка шихты',
+    ratio: '4/3',
+  },
   babbitSample: {
     name: 'babbit-proba',
     brief: 'Отбор пробы или образцы материала для анализа',
+    ratio: '4/3',
+  },
+  babbitControl: {
+    name: 'babbit-kontrol',
+    brief: 'Контроль химического состава: анализ слитка прибором',
+    ratio: '4/3',
+  },
+  babbitSet: {
+    name: 'babbit-komplekt',
+    brief: 'Вкладыш подшипника, чушки баббита и измерительный инструмент',
+    ratio: '4/3',
+  },
+  babbitBearing: {
+    name: 'babbit-vkladysh',
+    brief: 'Вкладыш подшипника скольжения с залитым баббитом, крупный план',
     ratio: '4/3',
   },
   rolledMetal: {

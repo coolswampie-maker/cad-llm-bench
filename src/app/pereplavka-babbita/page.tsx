@@ -76,6 +76,13 @@ export default function RemeltingPage() {
                   мы сообщаем об этом до начала работ.
                 </p>
               </div>
+
+              <figure className="mt-8">
+                <Photo slot={photoSlots.babbitBearing} />
+                <figcaption className="mt-3 text-[13px] leading-relaxed text-steel-400">
+                  Конечная цель работы — вкладыш с заливкой, отвечающей требованиям узла.
+                </figcaption>
+              </figure>
             </div>
 
             <div>
@@ -121,11 +128,20 @@ export default function RemeltingPage() {
       <Section tone="light">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
-            <SectionHead
-              eyebrow="Обратная связь"
-              title="Результат предварительной оценки"
-              lead="По присланным данным специалист даёт конкретный ответ, а не общую консультацию."
-            />
+            <div>
+              <SectionHead
+                eyebrow="Обратная связь"
+                title="Результат предварительной оценки"
+                lead="По присланным данным специалист даёт конкретный ответ, а не общую консультацию."
+              />
+              <figure className="mt-8">
+                <Photo slot={photoSlots.babbitControl} />
+                <figcaption className="mt-3 text-[13px] leading-relaxed text-steel-400">
+                  Контроль химического состава — основа и оценки исходного материала,
+                  и проверки результата после переплавки.
+                </figcaption>
+              </figure>
+            </div>
             <div className="grid gap-5">
               {[
                 { t: 'Возможно ли переработать данный материал', d: 'Ответ по существу: да, нет или требуются дополнительные данные.' },

@@ -126,7 +126,8 @@ export default function BabbitPage() {
             </div>
 
             <div className="grid gap-px">
-              <Photo slot={photoSlots.babbitIngots} />
+              <Photo slot={photoSlots.babbitSet} />
+              <Photo slot={photoSlots.babbitCrucible} />
               <div className="bg-white p-6 outline outline-1 outline-steel-200">
                 <h3 className="text-lg font-semibold text-ink-900">Переплавка баббита</h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-steel-500">
@@ -150,11 +151,16 @@ export default function BabbitPage() {
       <Section tone="light">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
-            <SectionHead
-              eyebrow="Качество"
-              title="Контроль качества"
-              lead="Пишем только о том, что подтверждается документально. Состав пакета документов согласовывается при поставке."
-            />
+            <div>
+              <SectionHead
+                eyebrow="Качество"
+                title="Контроль качества"
+                lead="Пишем только о том, что подтверждается документально. Состав пакета документов согласовывается при поставке."
+              />
+              <div className="mt-8">
+                <Photo slot={photoSlots.babbitSample} />
+              </div>
+            </div>
             <div className="grid gap-5">
               {[
                 {

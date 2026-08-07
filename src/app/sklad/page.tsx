@@ -33,10 +33,10 @@ export default function WarehousePage() {
       <Section tone="light" className="!pt-10">
         <Container>
           <div className="grid gap-px sm:grid-cols-2">
-            <Photo slot={photoSlots.warehouseBuilding} />
+            <Photo slot={photoSlots.warehouseGeneral} />
             <Photo slot={photoSlots.warehouseRacks} />
             <Photo slot={photoSlots.warehouseLoading} />
-            <Photo slot={photoSlots.warehousePacking} />
+            <Photo slot={photoSlots.warehouseIntake} />
           </div>
           <EditorNote>
             На этой странице используются только реальные фотографии компании. Положите снимки
