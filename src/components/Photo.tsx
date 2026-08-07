@@ -35,7 +35,11 @@ export function Photo({
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         fetchPriority={priority ? 'high' : 'auto'}
-        className={`block h-full w-full object-cover ${className}`}
+        // Высоту задаёт aspect-ratio, а не растягивание по строке грида:
+        // иначе картинка забирает всю высоту ячейки и выталкивает соседние
+        // блоки за пределы секции. h-full добавляется точечно там,
+        // где кадр действительно должен заполнить контейнер (фон первого экрана).
+        className={`block w-full object-cover ${className}`}
         style={{ aspectRatio: ratio }}
       />
     );
