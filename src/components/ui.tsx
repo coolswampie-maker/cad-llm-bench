@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { showEditorHints } from '@/lib/env';
 
 export function Container({
   children,
@@ -179,8 +180,12 @@ export function Stat({ value, label, tone = 'light' }: { value: string; label: s
   );
 }
 
-/** Заметка редактора: видна только при незаполненных данных */
+/**
+ * Заметка для того, кто наполняет сайт.
+ * На опубликованном сайте не выводится — только при локальном просмотре.
+ */
 export function EditorNote({ children }: { children: ReactNode }) {
+  if (!showEditorHints) return null;
   return (
     <p className="mt-3 border-l-2 border-steel-300 bg-steel-50 px-3 py-2 text-[13px] leading-relaxed text-steel-500">
       {children}

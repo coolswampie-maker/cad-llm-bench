@@ -4,6 +4,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { PageHero, SpecTable } from '@/components/blocks';
 import { CallbackForm } from '@/components/CallbackForm';
 import { pageMeta } from '@/lib/seo';
+import { showEditorHints } from '@/lib/env';
 import { company, isFilled } from '~/content/company';
 
 export const metadata: Metadata = pageMeta({
@@ -74,6 +75,8 @@ function departments() {
   return list;
 }
 
+const hasCoords = isFilled(company.mapCenter[0]) && isFilled(company.mapCenter[1]);
+
 export default function ContactsPage() {
   const main = channels();
   const deps = departments();
@@ -99,7 +102,10 @@ export default function ContactsPage() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
             {/* Контактные данные */}
             <div>
-              <h2 className="text-xl font-semibold text-ink-900 sm:text-2xl">Как связаться</h2>
+              {/* Без подтверждённых контактов заголовок не выводится */}
+              {(main.length > 0 || showEditorHints) && (
+                <h2 className="text-xl font-semibold text-ink-900 sm:text-2xl">Как связаться</h2>
+              )}
 
               {main.length > 0 ? (
                 <ul className="mt-6 grid gap-4">
@@ -178,15 +184,17 @@ export default function ContactsPage() {
         </Container>
       </Section>
 
-      {/* ─── Карта ─── */}
-      <Section tone="muted">
-        <Container>
-          <SectionHead eyebrow="Расположение" title="Как нас найти" />
-          <div className="mt-8">
-            <MapBlock />
-          </div>
-        </Container>
-      </Section>
+      {/* ─── Карта. Без подтверждённых координат секция не выводится ─── */}
+      {(hasCoords || showEditorHints) && (
+        <Section tone="muted">
+          <Container>
+            <SectionHead eyebrow="Расположение" title="Как нас найти" />
+            <div className="mt-8">
+              <MapBlock />
+            </div>
+          </Container>
+        </Section>
+      )}
     </>
   );
 }
@@ -197,7 +205,6 @@ export default function ContactsPage() {
  * который работает на статическом сайте без ключа API.
  */
 function MapBlock() {
-  const hasCoords = isFilled(company.mapCenter[0]) && isFilled(company.mapCenter[1]);
   const address = isFilled(company.addressOffice) ? company.addressOffice : null;
 
   if (!hasCoords) {

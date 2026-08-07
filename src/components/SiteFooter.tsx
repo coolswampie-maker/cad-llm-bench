@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Container } from './ui';
 import { company, isFilled } from '~/content/company';
 import { sortedCategories } from '~/content/catalog';
+import { showEditorHints } from '@/lib/env';
 
 const YEAR = new Date().getFullYear();
 
@@ -121,7 +122,7 @@ export function SiteFooter() {
                   {warehouse}
                 </li>
               )}
-              {!phone && !email && (
+              {!phone && !email && showEditorHints && (
                 <li className="text-steel-400">
                   Контактные данные заполняются в <code className="font-mono text-[12px]">content/company.ts</code>
                 </li>

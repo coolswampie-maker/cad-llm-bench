@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { callbackForm, formEmbedUrl, formUrl } from '~/content/forms';
 import { company, isFilled } from '~/content/company';
+import { showEditorHints } from '@/lib/env';
 
 const EMBED_SCRIPT = 'https://forms.yandex.ru/_static/embed.js';
 
@@ -85,6 +86,7 @@ export function CallbackForm({
   const tel = phone ? phone.replace(/[^\d+]/g, '') : null;
   const hours = isFilled(company.workHours) ? company.workHours : null;
 
+  const hasChannel = Boolean(phone || isFilled(company.email) || isFilled(company.whatsapp) || callbackForm.id);
   const dark = tone === 'dark';
   const frame = bare
     ? ''
@@ -149,19 +151,25 @@ export function CallbackForm({
           )}
         </div>
       ) : (
-        <Fallback dark={dark} hasPhone={Boolean(phone)} />
+        <Fallback dark={dark} hasPhone={Boolean(phone)} hasChannel={hasChannel} />
       )}
     </div>
   );
 }
 
 /** Пока форма не подключена — показываем оставшиеся способы связи. */
-function Fallback({ dark, hasPhone }: { dark: boolean; hasPhone: boolean }) {
+function Fallback({ dark, hasPhone, hasChannel }: { dark: boolean; hasPhone: boolean; hasChannel: boolean }) {
   const email = isFilled(company.email) ? company.email : null;
   const whatsapp = isFilled(company.whatsapp) ? company.whatsapp : null;
 
   return (
     <div className={`mt-5 border-t pt-5 ${dark ? 'border-white/15' : 'border-steel-200'}`}>
+      {/* Ни одного способа связи ещё не задано: нейтральная строка вместо пустоты */}
+      {!hasChannel && (
+        <p className={`text-[15px] leading-relaxed ${dark ? 'text-steel-300' : 'text-ink-800'}`}>
+          Контактные данные публикуются в ближайшее время.
+        </p>
+      )}
       {email && (
         <div>
           <span className="block text-[11px] uppercase tracking-[0.14em] text-steel-500">E-mail</span>
@@ -187,20 +195,24 @@ function Fallback({ dark, hasPhone }: { dark: boolean; hasPhone: boolean }) {
           Написать в WhatsApp
         </a>
       )}
-      {!hasPhone && !email && (
-        <p className={`text-sm ${dark ? 'text-steel-400' : 'text-steel-500'}`}>
-          Контактные данные заполняются в <code className="font-mono text-[12px]">content/company.ts</code>.
-        </p>
+      {showEditorHints && (
+        <>
+          {!hasPhone && !email && (
+            <p className={`text-sm ${dark ? 'text-steel-400' : 'text-steel-500'}`}>
+              Контактные данные заполняются в <code className="font-mono text-[12px]">content/company.ts</code>.
+            </p>
+          )}
+          <p
+            className={`mt-4 border-l-2 px-3 py-2 text-[13px] leading-relaxed ${
+              dark ? 'border-white/20 text-steel-400' : 'border-steel-300 text-steel-500'
+            }`}
+          >
+            Подсказка (видна только при локальном просмотре): чтобы посетитель мог оставить номер
+            прямо на сайте, создайте форму из одного поля на forms.yandex.ru и впишите её
+            идентификатор в <code className="font-mono text-[12px]">content/forms.ts</code>.
+          </p>
+        </>
       )}
-      <p
-        className={`mt-4 border-l-2 px-3 py-2 text-[13px] leading-relaxed ${
-          dark ? 'border-white/20 text-steel-400' : 'border-steel-300 text-steel-500'
-        }`}
-      >
-        Администратору: чтобы посетитель мог оставить номер прямо на сайте, создайте форму
-        из одного поля на forms.yandex.ru и впишите её идентификатор
-        в <code className="font-mono text-[12px]">content/forms.ts</code>.
-      </p>
     </div>
   );
 }
