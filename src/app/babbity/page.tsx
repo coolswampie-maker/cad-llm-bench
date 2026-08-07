@@ -203,7 +203,7 @@ export default function BabbitPage() {
       <CtaBand
         title="Запросить баббит или обсудить техническую задачу"
         text="Поставка со склада и под заказ, подбор марки, оценка возможности переплавки. Ответим в рабочее время."
-        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
+        primary={{ href: '/zayavka/', label: 'Оставить заявку' }}
         secondary={{ href: '/pereplavka-babbita/', label: 'Переплавка баббитов' }}
       />
 

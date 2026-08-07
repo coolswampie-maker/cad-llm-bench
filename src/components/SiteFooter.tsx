@@ -3,12 +3,12 @@ import { Container } from './ui';
 import { company, isFilled } from '~/content/company';
 import { sortedCategories } from '~/content/catalog';
 import { showEditorHints } from '@/lib/env';
-import { applicationLink } from '~/content/forms';
+import { hasApplicationForm } from '~/content/forms';
 
 const YEAR = new Date().getFullYear();
 
 export function SiteFooter() {
-  const formHref = applicationLink('Кнопка в подвале сайта');
+  const ctaLabel = hasApplicationForm() ? 'Оставить заявку' : 'Заказать звонок';
   const phone = isFilled(company.phone) ? company.phone : null;
   const email = isFilled(company.email) ? company.email : null;
   const office = isFilled(company.addressOffice) ? company.addressOffice : null;
@@ -130,23 +130,12 @@ export function SiteFooter() {
                 </li>
               )}
             </ul>
-            {formHref ? (
-              <a
-                href={formHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center justify-center rounded-[2px] bg-bronze-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-bronze-700"
-              >
-                Оставить заявку
-              </a>
-            ) : (
-              <Link
-                href="/zayavka/"
-                className="mt-5 inline-flex items-center justify-center rounded-[2px] bg-bronze-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-bronze-700"
-              >
-                Заказать звонок
-              </Link>
-            )}
+            <Link
+              href="/zayavka/"
+              className="mt-5 inline-flex items-center justify-center rounded-[2px] bg-bronze-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-bronze-700"
+            >
+              {ctaLabel}
+            </Link>
           </div>
         </div>
 

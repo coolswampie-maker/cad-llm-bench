@@ -190,7 +190,7 @@ export function CtaBand({
   eyebrow = 'Запрос',
   title,
   text,
-  primary = { href: '/zayavka/', label: 'Заказать звонок' },
+  primary = { href: '/zayavka/', label: 'Оставить заявку' },
   secondary,
 }: {
   eyebrow?: string;

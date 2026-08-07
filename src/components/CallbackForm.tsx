@@ -1,4 +1,5 @@
-import { applicationLink } from '~/content/forms';
+import Link from 'next/link';
+import { hasApplicationForm } from '~/content/forms';
 import { company, isFilled } from '~/content/company';
 import { showEditorHints } from '@/lib/env';
 
@@ -7,7 +8,7 @@ interface Props {
   title?: string;
   /** Пояснение под заголовком */
   note?: string;
-  /** Страница/позиция, о которой идёт речь — уходит в форму как контекст */
+  /** Страница/позиция, о которой идёт речь. Зарезервировано для передачи контекста в форму. */
   context?: string;
   /** Компактный вид для боковой колонки */
   compact?: boolean;
@@ -15,15 +16,16 @@ interface Props {
   tone?: 'light' | 'dark';
   /** Без внешней рамки — когда блок уже вложен в карточку */
   bare?: boolean;
+  /** Скрыть кнопку заявки — например на самой странице с формой */
+  showFormButton?: boolean;
 }
 
 /**
- * Блок связи: телефон компании и кнопка на форму заявки.
+ * Блок связи: телефон компании и кнопка на страницу с формой заявки.
  *
- * Форма открывается в новой вкладке, а не встраивается в страницу:
- * так она не зависит от блокировщиков и не тормозит загрузку.
- * Оба элемента появляются только когда заполнены — незаполненные
- * не оставляют пустых мест.
+ * Сама форма живёт на /zayavka/ — кнопка ведёт туда, чтобы посетитель
+ * оставался на сайте. Телефон и кнопка появляются только когда заполнены:
+ * незаполненные не оставляют пустых мест.
  */
 export function CallbackForm({
   title = 'Связаться с компанией',
@@ -32,6 +34,7 @@ export function CallbackForm({
   compact,
   tone = 'light',
   bare,
+  showFormButton = true,
 }: Props) {
   const phone = isFilled(company.phone) ? company.phone : null;
   const tel = phone ? phone.replace(/[^\d+]/g, '') : null;
@@ -39,8 +42,8 @@ export function CallbackForm({
   const email = isFilled(company.email) ? company.email : null;
   const whatsapp = isFilled(company.whatsapp) ? company.whatsapp : null;
 
-  const formHref = applicationLink(context);
-  const hasChannel = Boolean(phone || email || whatsapp || formHref);
+  const showForm = showFormButton && hasApplicationForm();
+  const hasChannel = Boolean(phone || email || whatsapp || showForm);
 
   const dark = tone === 'dark';
   const frame = bare
@@ -73,27 +76,23 @@ export function CallbackForm({
       )}
 
       {/* Кнопка на форму заявки */}
-      {formHref && (
+      {showForm && (
         <div className={`mt-5 border-t pt-5 ${dark ? 'border-white/15' : 'border-steel-200'}`}>
           <p className={`text-sm leading-relaxed ${dark ? 'text-steel-300' : 'text-ink-800'}`}>
             {phone
               ? 'Или оставьте заявку — свяжемся сами.'
               : 'Оставьте заявку — специалист свяжется с вами в рабочее время.'}
           </p>
-          <a
-            href={formHref}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/zayavka/"
             className="mt-3 inline-flex items-center gap-2 rounded-[2px] bg-bronze-600 px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-bronze-700"
           >
             Оставить заявку
-            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-              <path d="M5 1.5h7.5V9M12.5 1.5L6 8M9 8.5v4H1.5V5h4" />
-            </svg>
-          </a>
+            <span aria-hidden="true">→</span>
+          </Link>
           <p className={`mt-2.5 text-[13px] ${dark ? 'text-steel-500' : 'text-steel-400'}`}>
-            Откроется в новой вкладке. К заявке можно приложить спецификацию,
-            протокол анализа или фотографию материала.
+            К заявке можно приложить спецификацию, протокол анализа
+            или фотографию материала.
           </p>
         </div>
       )}

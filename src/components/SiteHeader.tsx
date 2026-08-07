@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { mainNav } from '@/lib/site';
 import { company, isFilled } from '~/content/company';
-import { applicationLink } from '~/content/forms';
+import { hasApplicationForm } from '~/content/forms';
 
 /** Главные пункты в горизонтальном меню; остальное — в «Ещё». */
 const PRIMARY = ['/katalog/', '/babbity/', '/pereplavka-babbita/', '/sklad/'];
@@ -30,8 +30,7 @@ export function SiteHeader() {
 
   // Когда форма заявки подключена, главная кнопка ведёт прямо в неё;
   // до этого — на страницу «Связаться»
-  const formHref = applicationLink('Кнопка в шапке сайта');
-  const ctaLabel = formHref ? 'Оставить заявку' : 'Заказать звонок';
+  const ctaLabel = hasApplicationForm() ? 'Оставить заявку' : 'Заказать звонок';
   const ctaClass =
     'whitespace-nowrap rounded-[2px] border border-bronze-600 bg-bronze-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-bronze-700 hover:bg-bronze-700';
 
@@ -90,20 +89,9 @@ export function SiteHeader() {
               {phone}
             </a>
           )}
-          {formHref ? (
-            <a
-              href={formHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`hidden sm:inline-flex ${ctaClass}`}
-            >
-              {ctaLabel}
-            </a>
-          ) : (
-            <Link href="/zayavka/" className={`hidden sm:inline-flex ${ctaClass}`}>
-              {ctaLabel}
-            </Link>
-          )}
+          <Link href="/zayavka/" className={`hidden sm:inline-flex ${ctaClass}`}>
+            {ctaLabel}
+          </Link>
 
           {/* Телефон в один клик на мобильных (п. 20 ТЗ) */}
           {tel && (
@@ -148,23 +136,12 @@ export function SiteHeader() {
                 {item.note && <span className="mt-0.5 text-[13px] text-steel-500">{item.note}</span>}
               </Link>
             ))}
-            {formHref ? (
-              <a
-                href={formHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="my-4 flex items-center justify-center rounded-[2px] bg-bronze-600 px-5 py-3 text-sm font-medium text-white"
-              >
-                {ctaLabel}
-              </a>
-            ) : (
-              <Link
-                href="/zayavka/"
-                className="my-4 flex items-center justify-center rounded-[2px] bg-bronze-600 px-5 py-3 text-sm font-medium text-white"
-              >
-                {ctaLabel}
-              </Link>
-            )}
+            <Link
+              href="/zayavka/"
+              className="my-4 flex items-center justify-center rounded-[2px] bg-bronze-600 px-5 py-3 text-sm font-medium text-white"
+            >
+              {ctaLabel}
+            </Link>
           </nav>
         </div>
       )}

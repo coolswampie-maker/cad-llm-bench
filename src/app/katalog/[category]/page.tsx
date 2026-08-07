@@ -92,7 +92,7 @@ export default async function CategoryPage({ params }: Params) {
       <CtaBand
         title={`Уточнить наличие: ${category.title.toLowerCase()}`}
         text="Назовите марку, объём и требуемые сроки — сообщим наличие, стоимость и срок отгрузки."
-        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
+        primary={{ href: '/zayavka/', label: 'Оставить заявку' }}
       />
     </>
   );

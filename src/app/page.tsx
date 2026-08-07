@@ -68,7 +68,7 @@ export default function HomePage() {
             <LinkCard href="/pereplavka-babbita/" title="Переплавка баббитов" meta="Подробнее">
               Работа с материалом, состав или характеристики которого требуют корректировки.
             </LinkCard>
-            <LinkCard href="/zayavka/" title="Поставка под заказ" meta="Заказать звонок">
+            <LinkCard href="/zayavka/" title="Поставка под заказ" meta="Оставить заявку">
               Поиск и поставка редких марок и нестандартной номенклатуры по требованиям заказчика.
             </LinkCard>
           </div>
@@ -257,7 +257,7 @@ export default function HomePage() {
       <CtaBand
         title="Обсудить поставку или технический вопрос"
         text="Оставьте номер — перезвоним и обсудим задачу голосом: наличие марки, сроки поставки или переплавку некондиционного материала."
-        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
+        primary={{ href: '/zayavka/', label: 'Оставить заявку' }}
         secondary={{ href: '/kontakty/', label: 'Контакты' }}
       />
     </>
@@ -294,7 +294,7 @@ function Hero() {
 
           <div className="mt-9 flex flex-wrap gap-3">
             <Button href="/zayavka/" variant="primary" size="lg">
-              Заказать звонок
+              Оставить заявку
             </Button>
             <Button href="/katalog/" variant="onDark" size="lg">
               Перейти в каталог

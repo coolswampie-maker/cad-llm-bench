@@ -19,7 +19,7 @@
  * Пока поле пустое, кнопка «Оставить заявку» не выводится,
  * а в блоках связи остаётся телефон.
  */
-export const applicationUrl = '';
+export const applicationUrl = 'https://forms.yandex.ru/u/6a75812bf47e7324bf024f74/';
 
 /**
  * Необязательно: имя «Переменной» скрытого вопроса в Яндекс Форме,
@@ -27,6 +27,21 @@ export const applicationUrl = '';
  * Пусто — контекст не передаётся.
  */
 export const contextParam = '';
+
+/**
+ * Идентификатор формы из ссылки — нужен для встраивания:
+ * скрипт Яндекса ищет iframe с именем ya-form-<id>, чтобы подгонять высоту.
+ */
+export function formId(): string | null {
+  const m = applicationUrl.match(/\/u\/([0-9a-zA-Z]+)/);
+  return m ? m[1] : null;
+}
+
+/** Ссылка для встраивания в iframe. */
+export function embedUrl(): string | null {
+  const id = formId();
+  return id ? `https://forms.yandex.ru/u/${id}?iframe=1` : null;
+}
 
 /** Есть ли куда вести кнопку. */
 export const hasApplicationForm = (): boolean => applicationUrl.trim().length > 0;

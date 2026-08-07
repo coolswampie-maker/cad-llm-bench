@@ -61,7 +61,7 @@ export default function ArticlesPage() {
       <CtaBand
         title="Не нашли ответ на свой вопрос?"
         text="Опишите задачу — ответим по существу. Если вопрос типовой, добавим разбор в справочник."
-        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
+        primary={{ href: '/zayavka/', label: 'Оставить заявку' }}
         secondary={{ href: '/babbity/', label: 'Раздел «Баббиты»' }}
       />
     </>
