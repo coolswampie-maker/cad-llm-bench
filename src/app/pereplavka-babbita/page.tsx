@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Container, Section, SectionHead } from '@/components/ui';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CtaBand, FactList, FaqList, PageHero, ProcessSteps } from '@/components/blocks';
-import { YandexForm } from '@/components/YandexForm';
+import { CallbackForm } from '@/components/CallbackForm';
 import { Photo } from '@/components/Photo';
 import { JsonLd } from '@/components/JsonLd';
 import { photoSlots } from '@/lib/photos';
@@ -180,7 +180,11 @@ export default function RemeltingPage() {
               </p>
             </div>
             <div className="scroll-mt-28">
-              <YandexForm form="remelting" />
+              <CallbackForm
+                title="Оставьте номер — перезвоним"
+                note="Специалист свяжется, уточнит состояние материала и подскажет, какие данные нужны для оценки."
+                context="Переплавка баббита"
+              />
             </div>
           </div>
         </Container>
@@ -199,8 +203,8 @@ export default function RemeltingPage() {
       <CtaBand
         title="Не уверены, подлежит ли материал переработке?"
         text="Пришлите то, что есть: марку, объём и любые имеющиеся документы. Скажем, что можно сделать и какие данные потребуются дополнительно."
-        primary={{ href: '#zayavka', label: 'Отправить на оценку' }}
-        secondary={{ href: '/kontakty/', label: 'Связаться со специалистом' }}
+        primary={{ href: '#zayavka', label: 'Оставить номер' }}
+        secondary={{ href: '/kontakty/', label: 'Контакты' }}
       />
 
       <JsonLd data={faqJsonLd(remeltingFaq)} />

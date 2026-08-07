@@ -154,7 +154,7 @@ export default function AboutPage() {
       <CtaBand
         title="Обсудить поставку"
         text="Направьте перечень позиций и объёмы — подготовим коммерческое предложение и условия отгрузки."
-        primary={{ href: '/zayavka/', label: 'Отправить запрос' }}
+        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
         secondary={{ href: '/dokumenty/', label: 'Документы и реквизиты' }}
       />
     </>

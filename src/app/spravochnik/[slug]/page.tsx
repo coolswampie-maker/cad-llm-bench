@@ -138,7 +138,7 @@ export default async function ArticlePage({ params }: Params) {
       <CtaBand
         title="Запросить материал или консультацию"
         text="Поставка баббитов и цветных металлов, подбор марки, оценка возможности переплавки."
-        primary={{ href: '/zayavka/', label: 'Отправить запрос' }}
+        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
         secondary={{ href: '/spravochnik/', label: 'Все материалы' }}
       />
 

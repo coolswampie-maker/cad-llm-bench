@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Container, EditorNote, Section, SectionHead } from '@/components/ui';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { PageHero, SpecTable } from '@/components/blocks';
-import { YandexForm } from '@/components/YandexForm';
+import { CallbackForm } from '@/components/CallbackForm';
 import { pageMeta } from '@/lib/seo';
 import { company, isFilled } from '~/content/company';
 
@@ -166,12 +166,12 @@ export default function ContactsPage() {
               </p>
             </div>
 
-            {/* Форма обратной связи */}
+            {/* Обратный звонок */}
             <div>
-              <YandexForm
-                form="general"
-                title="Форма обратной связи"
-                note="Опишите задачу — направим ответ на указанные контакты. К запросу можно приложить файл."
+              <CallbackForm
+                title="Заказать звонок"
+                note="Позвоните сами или оставьте номер — свяжемся в рабочее время."
+                context="Страница контактов"
               />
             </div>
           </div>

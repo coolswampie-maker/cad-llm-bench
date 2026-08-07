@@ -117,7 +117,7 @@ export default function BabbitPage() {
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/zayavka/" variant="primary">
-                  Направить техническое задание
+                  Обсудить подбор марки
                 </Button>
                 <Button href="/spravochnik/kak-podobrat-marku-babbita/" variant="secondary">
                   Как подбирается марка
@@ -203,7 +203,7 @@ export default function BabbitPage() {
       <CtaBand
         title="Запросить баббит или обсудить техническую задачу"
         text="Поставка со склада и под заказ, подбор марки, оценка возможности переплавки. Ответим в рабочее время."
-        primary={{ href: '/zayavka/', label: 'Отправить запрос' }}
+        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
         secondary={{ href: '/pereplavka-babbita/', label: 'Переплавка баббитов' }}
       />
 

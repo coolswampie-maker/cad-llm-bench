@@ -134,7 +134,7 @@ export default function WarehousePage() {
       <CtaBand
         title="Уточнить наличие на складе"
         text="Остатки меняются — актуальное наличие и срок отгрузки сообщаем на дату запроса."
-        primary={{ href: '/zayavka/', label: 'Запросить наличие' }}
+        primary={{ href: '/zayavka/', label: 'Узнать наличие' }}
         secondary={{ href: '/katalog/', label: 'Каталог продукции' }}
       />
     </>

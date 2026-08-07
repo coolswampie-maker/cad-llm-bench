@@ -168,7 +168,7 @@ export default function DocumentsPage() {
       <CtaBand
         title="Нужны документы для проверки поставщика?"
         text="Направим полный комплект по запросу: регистрационные документы, карточку предприятия, образцы паспортов качества."
-        primary={{ href: '/zayavka/', label: 'Запросить документы' }}
+        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
         secondary={{ href: '/kontakty/', label: 'Контакты' }}
       />
     </>

@@ -131,7 +131,7 @@ export function SiteFooter() {
               href="/zayavka/"
               className="mt-5 inline-flex items-center justify-center rounded-[2px] bg-bronze-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-bronze-700"
             >
-              Отправить запрос
+              Заказать звонок
             </Link>
           </div>
         </div>

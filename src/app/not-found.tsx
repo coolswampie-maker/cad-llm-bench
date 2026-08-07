@@ -24,7 +24,7 @@ export default function NotFound() {
               Перейти в каталог
             </Button>
             <Button href="/zayavka/" variant="secondary">
-              Отправить запрос
+              Заказать звонок
             </Button>
           </div>
 

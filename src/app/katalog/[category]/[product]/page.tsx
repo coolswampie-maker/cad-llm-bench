@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Badge, Button, Container, Section } from '@/components/ui';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CompositionTable, SpecTable } from '@/components/blocks';
-import { YandexForm } from '@/components/YandexForm';
+import { CallbackForm } from '@/components/CallbackForm';
 import { JsonLd } from '@/components/JsonLd';
 import { Photo } from '@/components/Photo';
 import { productPhotoSlot } from '@/lib/photos';
@@ -73,10 +73,10 @@ export default async function ProductPage({ params }: Params) {
 
               <div className="mt-7 flex flex-wrap gap-3 lg:hidden">
                 <Button href="#zapros" variant="primary">
-                  Запросить стоимость
+                  Узнать наличие и цену
                 </Button>
                 <Button href="/kontakty/" variant="secondary">
-                  Связаться со специалистом
+                  Контакты
                 </Button>
               </div>
 
@@ -195,13 +195,12 @@ export default async function ProductPage({ params }: Params) {
             <aside className="lg:sticky lg:top-28 lg:self-start">
               <Photo slot={photo} alt={`${product.title} — продукция компании`} />
 
-              <div id="zapros" className="mt-6 scroll-mt-28 border border-steel-200 bg-white p-5 sm:p-6">
-                <YandexForm
-                  form="quote"
+              <div id="zapros" className="mt-6 scroll-mt-28">
+                <CallbackForm
                   compact
-                  product={`${product.title}${product.gost ? ` (${product.gost})` : ''}`}
-                  title="Запросить стоимость"
-                  note={`Подготовим коммерческое предложение на ${product.mark}. Укажите объём и сроки, при необходимости приложите спецификацию.`}
+                  title="Узнать наличие и цену"
+                  note={`Позвоните или оставьте номер — уточним наличие ${product.mark} и условия поставки.`}
+                  context={`${product.title}${product.gost ? ` (${product.gost})` : ''}`}
                 />
               </div>
 

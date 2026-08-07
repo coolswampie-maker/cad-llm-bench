@@ -65,10 +65,10 @@ export default function HomePage() {
             <LinkCard href="/katalog/" title="Цветные металлы и сплавы" meta="Смотреть каталог">
               Алюминий, бронза, латунь, медь и другая номенклатура компании — в чушке и прокате.
             </LinkCard>
-            <LinkCard href="/pereplavka-babbita/" title="Переплавка баббитов" meta="Отправить на оценку">
+            <LinkCard href="/pereplavka-babbita/" title="Переплавка баббитов" meta="Подробнее">
               Работа с материалом, состав или характеристики которого требуют корректировки.
             </LinkCard>
-            <LinkCard href="/zayavka/" title="Поставка под заказ" meta="Отправить запрос">
+            <LinkCard href="/zayavka/" title="Поставка под заказ" meta="Заказать звонок">
               Поиск и поставка редких марок и нестандартной номенклатуры по требованиям заказчика.
             </LinkCard>
           </div>
@@ -137,10 +137,10 @@ export default function HomePage() {
             />
             <div className="flex flex-wrap gap-3">
               <Button href="/pereplavka-babbita/#zayavka" variant="primary" size="lg">
-                Отправить результаты анализа
+                Обсудить материал
               </Button>
               <Button href="/pereplavka-babbita/" variant="onDark" size="lg">
-                Обсудить переплавку
+                Подробнее о переплавке
               </Button>
             </div>
           </div>
@@ -257,7 +257,7 @@ export default function HomePage() {
       <CtaBand
         title="Направьте запрос на поставку или технический вопрос"
         text="Укажите марку и объём — подготовим коммерческое предложение. По баббитам можно сразу приложить результаты химического анализа."
-        primary={{ href: '/zayavka/', label: 'Получить предложение' }}
+        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
         secondary={{ href: '/kontakty/', label: 'Контакты' }}
       />
     </>
@@ -294,7 +294,7 @@ function Hero() {
 
           <div className="mt-9 flex flex-wrap gap-3">
             <Button href="/zayavka/" variant="primary" size="lg">
-              Получить предложение
+              Заказать звонок
             </Button>
             <Button href="/katalog/" variant="onDark" size="lg">
               Перейти в каталог

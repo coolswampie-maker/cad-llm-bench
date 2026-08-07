@@ -92,7 +92,7 @@ export default async function CategoryPage({ params }: Params) {
       <CtaBand
         title={`Запросить коммерческое предложение: ${category.title.toLowerCase()}`}
         text="Укажите марку, объём и требуемые сроки — подготовим предложение. К запросу можно приложить спецификацию."
-        primary={{ href: '/zayavka/', label: 'Получить предложение' }}
+        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
       />
     </>
   );

@@ -86,7 +86,7 @@ export function SiteHeader() {
             href="/zayavka/"
             className="hidden whitespace-nowrap rounded-[2px] border border-bronze-600 bg-bronze-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-bronze-700 hover:bg-bronze-700 sm:inline-flex"
           >
-            Получить предложение
+            Заказать звонок
           </Link>
 
           {/* Телефон в один клик на мобильных (п. 20 ТЗ) */}
@@ -136,7 +136,7 @@ export function SiteHeader() {
               href="/zayavka/"
               className="my-4 flex items-center justify-center rounded-[2px] bg-bronze-600 px-5 py-3 text-sm font-medium text-white"
             >
-              Получить предложение
+              Заказать звонок
             </Link>
           </nav>
         </div>

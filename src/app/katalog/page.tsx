@@ -68,8 +68,8 @@ export default function CatalogPage() {
       <CtaBand
         title="Нужной марки нет в каталоге?"
         text="Поставляем редкие марки и нестандартную номенклатуру под заказ. Укажите требования — проверим возможность поставки и сроки."
-        primary={{ href: '/zayavka/', label: 'Отправить запрос' }}
-        secondary={{ href: '/kontakty/', label: 'Связаться со специалистом' }}
+        primary={{ href: '/zayavka/', label: 'Заказать звонок' }}
+        secondary={{ href: '/kontakty/', label: 'Контакты' }}
       />
     </>
   );
