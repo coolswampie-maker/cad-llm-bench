@@ -1,8 +1,18 @@
-.env
-.venv/
-venv/
-__pycache__/
+# зависимости
 node_modules/
-dist/
-build/
+
+# сборка Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# окружение
+.env
+.env.local
+.env.*.local
+
+# системное
 .DS_Store
+Thumbs.db
+*.log

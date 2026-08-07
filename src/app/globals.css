@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+
+/*
+  Дизайн-система сайта «Доктор Баббит».
+  Промышленный B2B: графит, сталь, сдержанный бронзовый акцент.
+  Без ярких рекламных элементов и стилистики интернет-магазина (п. 18 ТЗ).
+*/
+
+@theme {
+  /* Графит — основа тёмных блоков */
+  --color-ink-950: #080b0d;
+  --color-ink-900: #0e1316;
+  --color-ink-800: #171d21;
+  --color-ink-700: #222a2f;
+  --color-ink-600: #303a40;
+
+  /* Сталь — текст и границы на светлом */
+  --color-steel-500: #6b767d;
+  --color-steel-400: #8d979d;
+  --color-steel-300: #c2c9cd;
+  --color-steel-200: #dee3e6;
+  --color-steel-100: #eef1f2;
+  --color-steel-50: #f6f8f9;
+
+  /* Бронза — единственный акцент */
+  --color-bronze-700: #8a5320;
+  --color-bronze-600: #a4642a;
+  --color-bronze-500: #b87333;
+  --color-bronze-400: #cc8b4e;
+  --color-bronze-100: #f6ebe0;
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, monospace;
+
+  --radius-card: 2px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 650;
+    text-wrap: balance;
+  }
+
+  /* Переносы длинных марок и ГОСТов на узких экранах */
+  h1 {
+    overflow-wrap: break-word;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--color-bronze-500);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Типографика для markdown-контента */
+  .prose-industrial {
+    color: var(--color-ink-800);
+    line-height: 1.7;
+  }
+  .prose-industrial > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-industrial h2 {
+    font-size: 1.45rem;
+    margin-top: 2.2em;
+    margin-bottom: 0.7em;
+    padding-top: 1.2em;
+    border-top: 1px solid var(--color-steel-200);
+  }
+  .prose-industrial h3 {
+    font-size: 1.12rem;
+    margin-top: 1.8em;
+    margin-bottom: 0.5em;
+  }
+  .prose-industrial ul,
+  .prose-industrial ol {
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .prose-industrial ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-industrial ul > li {
+    position: relative;
+    padding-left: 1.15rem;
+  }
+  .prose-industrial ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 5px;
+    height: 1px;
+    background: var(--color-bronze-500);
+  }
+  .prose-industrial ol {
+    list-style: decimal;
+  }
+  .prose-industrial strong {
+    font-weight: 650;
+    color: var(--color-ink-900);
+  }
+  .prose-industrial a {
+    color: var(--color-bronze-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-industrial code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-steel-100);
+    padding: 0.1em 0.35em;
+  }
+
+  /* Тонкая техническая сетка для тёмных блоков */
+  .grid-texture {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Штриховка для заглушек фотографий */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 9px,
+      rgba(107, 118, 125, 0.09) 9px,
+      rgba(107, 118, 125, 0.09) 10px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header nav,
+  .no-print {
+    display: none !important;
+  }
+}
