@@ -21,7 +21,7 @@ export function Photo({
   priority?: boolean;
   tone?: 'light' | 'dark';
 }) {
-  const src = findPhoto(slot.name);
+  const src = findPhoto([slot.name, ...(slot.alternates ?? [])]);
   const ratio = slot.ratio ?? '4/3';
 
   if (src) {
@@ -29,7 +29,8 @@ export function Photo({
       // Статический экспорт: обычный img без оптимизатора Next
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={asset(src)}
+        // encodeURI: имя файла может содержать пробелы или кириллицу
+        src={asset(encodeURI(src))}
         alt={alt ?? slot.brief}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"

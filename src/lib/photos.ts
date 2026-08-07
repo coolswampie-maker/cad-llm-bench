@@ -16,15 +16,66 @@ import path from 'node:path';
 const PHOTO_DIR = path.join(process.cwd(), 'public', 'photos');
 const EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.avif'];
 
-/** Ищет файл public/photos/<name>.<ext>. Возвращает путь от корня сайта. */
-export function findPhoto(name: string): string | null {
-  for (const ext of EXTENSIONS) {
-    const candidate = path.join(PHOTO_DIR, `${name}${ext}`);
+/**
+ * Индекс всех загруженных фотографий: имя без расширения → путь к файлу.
+ *
+ * Имена приводятся к нижнему регистру, пробелы и подчёркивания заменяются
+ * на дефис. Благодаря этому «Sklad Stellazhi.JPG» найдётся так же, как
+ * «sklad-stellazhi.jpg» — при загрузке через веб-интерфейс это частая ситуация.
+ */
+let indexCache: Map<string, string> | null = null;
+
+function normalize(name: string): string {
+  return name.trim().toLowerCase().replace(/[\s_]+/g, '-');
+}
+
+function photoIndex(): Map<string, string> {
+  // В режиме разработки индекс не кэшируем, чтобы новые файлы
+  // подхватывались без перезапуска сервера
+  if (indexCache && process.env.NODE_ENV === 'production') return indexCache;
+
+  const map = new Map<string, string>();
+
+  const walk = (dir: string, prefix: string) => {
+    let entries: fs.Dirent[];
     try {
-      if (fs.existsSync(candidate)) return `/photos/${name}${ext}`;
+      entries = fs.readdirSync(dir, { withFileTypes: true });
     } catch {
-      // каталога может не быть на раннем этапе — это не ошибка
+      return; // каталога может не быть — это не ошибка
     }
+
+    for (const entry of entries) {
+      if (entry.name.startsWith('.')) continue;
+      const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+
+      if (entry.isDirectory()) {
+        walk(path.join(dir, entry.name), rel);
+        continue;
+      }
+
+      const ext = path.extname(entry.name).toLowerCase();
+      if (!EXTENSIONS.includes(ext)) continue;
+
+      const key = normalize(rel.slice(0, rel.length - path.extname(rel).length));
+      if (!map.has(key)) map.set(key, `/photos/${rel}`);
+    }
+  };
+
+  walk(PHOTO_DIR, '');
+  indexCache = map;
+  return map;
+}
+
+/**
+ * Ищет фотографию по имени (без расширения).
+ * Можно передать несколько имён — вернётся первое найденное.
+ */
+export function findPhoto(name: string | string[]): string | null {
+  const names = Array.isArray(name) ? name : [name];
+  const idx = photoIndex();
+  for (const n of names) {
+    const hit = idx.get(normalize(n));
+    if (hit) return hit;
   }
   return null;
 }
@@ -36,6 +87,8 @@ export interface PhotoSlot {
   brief: string;
   /** Пропорции кадра */
   ratio?: '16/9' | '4/3' | '3/2' | '1/1' | '21/9';
+  /** Запасные имена: используются, если основного файла ещё нет */
+  alternates?: string[];
 }
 
 /** Реестр требуемых фотографий — техзадание на съёмку в одном месте. */
@@ -88,3 +141,20 @@ export const photoSlots = {
 } as const satisfies Record<string, PhotoSlot>;
 
 export type PhotoSlotKey = keyof typeof photoSlots;
+
+/**
+ * Фотография конкретной марки.
+ *
+ * Своё фото для позиции кладётся в public/photos/products/<slug>.jpg —
+ * например public/photos/products/babbit-b83.jpg. Если его нет,
+ * подставляется общий кадр по категории.
+ */
+export function productPhotoSlot(slug: string, title: string, isBabbit: boolean): PhotoSlot {
+  const fallback = isBabbit ? photoSlots.babbitIngots : photoSlots.rolledMetal;
+  return {
+    name: `products/${slug}`,
+    brief: `${title} — фотография продукции. Необязательно: без неё используется общий кадр по категории`,
+    ratio: '4/3',
+    alternates: [fallback.name],
+  };
+}

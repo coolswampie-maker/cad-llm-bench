@@ -7,7 +7,7 @@ import { CompositionTable, SpecTable } from '@/components/blocks';
 import { YandexForm } from '@/components/YandexForm';
 import { JsonLd } from '@/components/JsonLd';
 import { Photo } from '@/components/Photo';
-import { photoSlots } from '@/lib/photos';
+import { productPhotoSlot } from '@/lib/photos';
 import { md } from '@/lib/md';
 import { clampDescription, pageMeta, productJsonLd } from '@/lib/seo';
 import { categoryBySlug, productBySlug, products, productsByCategory } from '~/content/catalog';
@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: Params) {
     .slice(0, 5);
 
   const isBabbit = product.category === 'babbity';
-  const photo = isBabbit ? photoSlots.babbitIngots : photoSlots.rolledMetal;
+  const photo = productPhotoSlot(product.slug, product.title, isBabbit);
 
   return (
     <>
