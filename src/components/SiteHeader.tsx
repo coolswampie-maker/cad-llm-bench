@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { mainNav } from '@/lib/site';
 import { company, isFilled } from '~/content/company';
+import { Logo } from './Logo';
 import { hasApplicationForm } from '~/content/forms';
 
 /** Главные пункты в горизонтальном меню; остальное — в «Ещё». */
@@ -60,7 +61,7 @@ export function SiteHeader() {
       </div>
 
       <div className="mx-auto flex max-w-[1180px] items-center gap-4 px-5 py-3.5 sm:px-8">
-        <Logo />
+        <Logo asLink />
 
         <nav aria-label="Основная навигация" className="ml-auto hidden items-center gap-1 lg:flex">
           {primary.map((item) => (
@@ -146,22 +147,5 @@ export function SiteHeader() {
         </div>
       )}
     </header>
-  );
-}
-
-function Logo() {
-  return (
-    <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${company.shortName} — на главную`}>
-      <span
-        aria-hidden="true"
-        className="flex h-10 w-10 items-center justify-center bg-ink-900 font-mono text-[15px] font-bold leading-none text-bronze-400"
-      >
-        Дb
-      </span>
-      <span className="leading-tight">
-        <span className="block text-[15px] font-semibold tracking-tight text-ink-900">Доктор Баббит</span>
-        <span className="block text-[11px] uppercase tracking-[0.11em] text-steel-500">Цветные металлы</span>
-      </span>
-    </Link>
   );
 }

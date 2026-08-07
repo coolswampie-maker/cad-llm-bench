@@ -4,6 +4,7 @@ import { company, isFilled } from '~/content/company';
 import { sortedCategories } from '~/content/catalog';
 import { showEditorHints } from '@/lib/env';
 import { hasApplicationForm } from '~/content/forms';
+import { Logo } from './Logo';
 
 const YEAR = new Date().getFullYear();
 
@@ -22,15 +23,7 @@ export function SiteFooter() {
       <Container className="py-14 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 items-center justify-center bg-bronze-600 font-mono text-sm font-bold text-white"
-              >
-                Дb
-              </span>
-              <span className="text-[15px] font-semibold text-white">Доктор Баббит</span>
-            </div>
+            <Logo tone="dark" withTagline />
             <p className="mt-4 text-sm leading-relaxed text-steel-400">
               Оптовые поставки цветных металлов и сплавов предприятиям промышленности.
               Специализация — баббиты: поставка, подбор марки, переплавка и корректировка состава.
