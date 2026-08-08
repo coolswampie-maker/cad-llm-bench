@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Container, Section } from '@/components/ui';
+import { Container, Section, SectionHead } from '@/components/ui';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CtaBand, PageHero, ProductCard } from '@/components/blocks';
 import { clampDescription, pageMeta } from '@/lib/seo';
-import { categories, categoryBySlug, productsByCategory } from '~/content/catalog';
+import { categories, categoryBySlug, formsByCategory, marksByCategory } from '~/content/catalog';
 
 interface Params {
   params: Promise<{ category: string }>;
@@ -31,7 +31,8 @@ export default async function CategoryPage({ params }: Params) {
   const category = categoryBySlug(slug);
   if (!category) notFound();
 
-  const items = productsByCategory(category.slug);
+  const forms = formsByCategory(category.slug);
+  const marks = marksByCategory(category.slug);
   const isBabbit = category.slug === 'babbity';
 
   return (
@@ -45,17 +46,48 @@ export default async function CategoryPage({ params }: Params) {
 
       <PageHero eyebrow="Каталог" title={category.h1 ?? category.title} lead={category.intro} />
 
-      <Section tone="light">
-        <Container>
-          <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
+      {/* Виды продукции — основной способ выбора: лист, круг, труба */}
+      {forms.length > 0 && (
+        <Section tone="light">
+          <Container>
+            <SectionHead
+              eyebrow="Виды продукции"
+              title={`${category.title}: сортамент`}
+              lead="Выберите вид проката — на странице указаны марки, размеры и область применения."
+            />
+            <div className="mt-9 grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+              {forms.map((p) => (
+                <ProductCard key={p.slug} product={p} />
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
 
-          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-steel-500">
-            Наличие и сроки поставки уточняются на дату обращения. Стоимость зависит от объёма,
-            формы поставки и условий отгрузки — назовём её в разговоре.
+      {/* Марки — для тех, кто ищет конкретный сплав */}
+      {marks.length > 0 && (
+        <Section tone={forms.length > 0 ? 'muted' : 'light'}>
+          <Container>
+            <SectionHead
+              eyebrow="Марки"
+              title={category.slug === 'babbity' ? 'Марки баббитов' : 'Марки сплавов'}
+              lead="Химический состав, характеристики и область применения конкретной марки."
+            />
+            <div className="mt-9 grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+              {marks.map((p) => (
+                <ProductCard key={p.slug} product={p} />
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      <Section tone="light" className="!py-10">
+        <Container>
+          <p className="max-w-3xl text-sm leading-relaxed text-steel-500">
+            Указан типовой сортамент. Наличие конкретного типоразмера и срок поставки уточняются
+            на дату обращения; стоимость зависит от объёма, состояния материала и условий отгрузки.
+            Позиции, которых нет в списке, поставляем под заказ.
           </p>
         </Container>
       </Section>

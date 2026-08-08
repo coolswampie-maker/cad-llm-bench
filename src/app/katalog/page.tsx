@@ -4,7 +4,7 @@ import { Container, Section } from '@/components/ui';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CtaBand, PageHero, ProductCard } from '@/components/blocks';
 import { pageMeta } from '@/lib/seo';
-import { productsByCategory, sortedCategories } from '~/content/catalog';
+import { formsByCategory, marksByCategory, productsByCategory, sortedCategories } from '~/content/catalog';
 
 export const metadata: Metadata = pageMeta({
   title: 'Каталог цветных металлов и сплавов | ООО «Доктор Баббит»',
@@ -35,6 +35,8 @@ export default function CatalogPage() {
 
       {categories.map((category, index) => {
         const items = productsByCategory(category.slug);
+        // В плитке показываем сначала виды проката: по ним чаще ищут
+        const preview = [...formsByCategory(category.slug), ...marksByCategory(category.slug)].slice(0, 6);
         return (
           <Section key={category.slug} tone={index % 2 === 0 ? 'light' : 'muted'}>
             <Container>
@@ -56,7 +58,7 @@ export default function CatalogPage() {
               </div>
 
               <div className="mt-6 grid gap-px sm:grid-cols-2 lg:grid-cols-3">
-                {items.slice(0, 6).map((p) => (
+                {preview.map((p) => (
                   <ProductCard key={p.slug} product={p} />
                 ))}
               </div>

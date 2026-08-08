@@ -90,7 +90,7 @@ export default async function ArticlePage({ params }: Params) {
                           className="flex items-baseline justify-between gap-3 text-[15px] transition-colors hover:text-bronze-700"
                         >
                           <span>{p.title}</span>
-                          <span className="shrink-0 font-mono text-[12px] text-steel-400">{p.mark}</span>
+                          <span className="shrink-0 font-mono text-[12px] text-steel-400">{p.mark ?? ""}</span>
                         </Link>
                       </li>
                     ))}

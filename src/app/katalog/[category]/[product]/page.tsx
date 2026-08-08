@@ -101,6 +101,37 @@ export default async function ProductPage({ params }: Params) {
                 </div>
               )}
 
+              {product.marks && product.marks.length > 0 && (
+                <div className="mt-11">
+                  <h2 className="text-xl font-semibold text-ink-900">Марки</h2>
+                  <p className="mt-2 text-sm text-steel-500">
+                    Поставляем в следующих марках. Нужной нет в списке — уточните, проверим возможность поставки.
+                  </p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {product.marks.map((m) => (
+                      <li
+                        key={m}
+                        className="border border-steel-200 bg-steel-50 px-3 py-1.5 font-mono text-[14px] text-ink-900"
+                      >
+                        {m}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {product.sizes && product.sizes.length > 0 && (
+                <div className="mt-11">
+                  <h2 className="text-xl font-semibold text-ink-900">Сортамент</h2>
+                  <div className="mt-5">
+                    <SpecTable
+                      rows={product.sizes}
+                      caption="Типовой сортамент. Наличие конкретного типоразмера уточняется на дату обращения."
+                    />
+                  </div>
+                </div>
+              )}
+
               {product.specs && product.specs.length > 0 && (
                 <div className="mt-11">
                   <h2 className="text-xl font-semibold text-ink-900">Основные характеристики</h2>
@@ -177,7 +208,7 @@ export default async function ProductPage({ params }: Params) {
                 <div className="mt-11 border-l-2 border-bronze-500 bg-steel-50 p-5 sm:p-6">
                   <h2 className="text-lg font-semibold text-ink-900">Материал не соответствует требованиям?</h2>
                   <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-ink-800">
-                    Если у вас есть баббит {product.mark}, химический состав которого отличается от
+                    Если у вас есть баббит {product.mark ?? product.title}, химический состав которого отличается от
                     требуемого, — оценим возможность переплавки с корректировкой состава. Возможность
                     определяется после анализа исходного материала.
                   </p>
@@ -199,7 +230,7 @@ export default async function ProductPage({ params }: Params) {
                 <CallbackForm
                   compact
                   title="Узнать наличие и цену"
-                  note={`Позвоните или оставьте номер — уточним наличие ${product.mark} и условия поставки.`}
+                  note={`Позвоните или оставьте заявку — уточним наличие и условия поставки: ${product.mark ?? product.title.toLowerCase()}.`}
                   context={`${product.title}${product.gost ? ` (${product.gost})` : ''}`}
                 />
               </div>
@@ -217,7 +248,7 @@ export default async function ProductPage({ params }: Params) {
                           className="flex items-baseline justify-between gap-3 text-[15px] transition-colors hover:text-bronze-700"
                         >
                           <span>{s.title}</span>
-                          {s.gost && <span className="shrink-0 font-mono text-[12px] text-steel-400">{s.mark}</span>}
+                          {s.mark && <span className="shrink-0 font-mono text-[12px] text-steel-400">{s.mark}</span>}
                         </Link>
                       </li>
                     ))}

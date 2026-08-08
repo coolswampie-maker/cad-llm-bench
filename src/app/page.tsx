@@ -113,7 +113,7 @@ export default function HomePage() {
                   className="group bg-white p-5 outline outline-1 outline-steel-200 transition-colors hover:outline-ink-700"
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-mono text-xl font-semibold text-ink-900">{p.mark}</span>
+                    <span className="font-mono text-xl font-semibold text-ink-900">{p.mark ?? p.title}</span>
                     {p.stock === 'in-stock' && <Badge tone="stock">В наличии</Badge>}
                   </div>
                   <p className="mt-1 font-mono text-[12px] text-steel-500">{p.gost}</p>

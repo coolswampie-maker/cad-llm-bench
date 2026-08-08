@@ -55,7 +55,7 @@ export default function BabbitPage() {
                 className="group flex flex-col bg-white p-6 outline outline-1 outline-steel-200 transition-colors hover:outline-ink-700"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="font-mono text-2xl font-semibold text-ink-900">{p.mark}</span>
+                  <span className="font-mono text-2xl font-semibold text-ink-900">{p.mark ?? p.title}</span>
                   {p.stock === 'in-stock' && <Badge tone="stock">В наличии</Badge>}
                 </div>
                 <p className="mt-1.5 font-mono text-[12px] text-steel-500">{p.gost}</p>
