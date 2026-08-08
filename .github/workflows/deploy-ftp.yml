@@ -1,0 +1,72 @@
+name: Публикация на хостинг по FTP
+
+# Запасной путь публикации — на обычный хостинг вместо GitHub Pages.
+# Нужен, если адреса GitHub Pages недоступны у части посетителей:
+# диапазон 185.199.108–111.x периодически блокируется в России.
+#
+# Ничего не делает, пока не заданы доступы. Чтобы включить:
+#   Settings → Secrets and variables → Actions → New repository secret
+#     FTP_SERVER   — адрес сервера, например ftp.example.ru
+#     FTP_USERNAME — логин FTP
+#     FTP_PASSWORD — пароль FTP
+#   Settings → Variables (не Secrets):
+#     FTP_DIR      — папка сайта на хостинге, например /public_html/
+#                    Если не задать, используется корень /
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Проверить, заданы ли доступы
+        id: check
+        env:
+          SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -z "$SERVER" ]; then
+            echo "Доступы FTP не заданы — публикация на хостинг пропущена."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Установка зависимостей
+        if: steps.check.outputs.ready == 'true'
+        run: npm ci
+
+      - name: Сборка статики
+        if: steps.check.outputs.ready == 'true'
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://dr-babbit.ru' }}
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH }}
+        run: npm run build
+
+      - name: Загрузка на хостинг
+        if: steps.check.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Слэш в конце обязателен
+          local-dir: ./out/
+          server-dir: ${{ vars.FTP_DIR || '/' }}
+          # Загружаются только изменившиеся файлы — выкладка идёт секунды
+          state-name: .ftp-deploy-sync-state.json
