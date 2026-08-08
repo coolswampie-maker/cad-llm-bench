@@ -15,30 +15,60 @@ export const metadata: Metadata = pageMeta({
   path: '/dokumenty/',
 });
 
-/** Реквизиты — только подтверждённые поля. */
-function requisites() {
-  const rows: { label: string; value: string }[] = [];
-  const push = (label: string, v: string) => {
-    if (isFilled(v)) rows.push({ label, value: v });
-  };
+type Row = { label: string; value: string };
 
-  rows.push({ label: 'Полное наименование', value: company.legalName });
-  push('Юридический адрес', company.addressLegal);
-  push('Фактический адрес', company.addressOffice);
-  push('ИНН', company.inn);
-  push('КПП', company.kpp);
-  push('ОГРН', company.ogrn);
-  push('ОКПО', company.okpo);
-  push('Банк', company.bankName);
-  push('Расчётный счёт', company.bankAccount);
-  push('Корреспондентский счёт', company.bankCorr);
-  push('БИК', company.bankBik);
-  push('Руководитель', company.director);
-  return rows;
+const rowsOf = (pairs: [string, string][]): Row[] =>
+  pairs.filter(([, v]) => isFilled(v)).map(([label, value]) => ({ label, value }));
+
+/**
+ * Реквизиты разбиты на три блока, как в стандартной карточке предприятия:
+ * договорной отдел смотрит первый, бухгалтерия — банковский,
+ * тендерные площадки требуют коды статистики.
+ */
+function requisiteGroups(): { title: string; rows: Row[] }[] {
+  const groups = [
+    {
+      title: 'Организация',
+      rows: [
+        { label: 'Полное наименование', value: company.legalName },
+        { label: 'Сокращённое наименование', value: company.shortName },
+        ...rowsOf([
+          ['Юридический адрес', company.addressLegal],
+          ['Почтовый адрес', company.addressOffice],
+          ['ИНН', company.inn],
+          ['КПП', company.kpp],
+          ['ОГРН', company.ogrn],
+          ['Руководитель', company.director],
+        ]),
+      ],
+    },
+    {
+      title: 'Банковские реквизиты',
+      rows: rowsOf([
+        ['Банк', company.bankName],
+        ['Расчётный счёт', company.bankAccount],
+        ['Корреспондентский счёт', company.bankCorr],
+        ['БИК', company.bankBik],
+      ]),
+    },
+    {
+      title: 'Коды статистики',
+      rows: rowsOf([
+        ['ОКПО', company.okpo],
+        ['ОКАТО', company.okato],
+        ['ОКТМО', company.oktmo],
+        ['ОКФС', company.okfs],
+        ['ОКОГУ', company.okogu],
+        ['ОКОПФ', company.okopf],
+        ['Регистрационный номер ПФР и ФСС', company.pfrFss],
+      ]),
+    },
+  ];
+  return groups.filter((g) => g.rows.length > 0);
 }
 
 export default function DocumentsPage() {
-  const rows = requisites();
+  const groups = requisiteGroups();
   const card = isFilled(company.companyCardPdf) ? company.companyCardPdf : null;
 
   return (
@@ -57,10 +87,19 @@ export default function DocumentsPage() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14">
             <div>
               <SectionHead eyebrow="Реквизиты" title="Реквизиты организации" />
-              <div className="mt-7">
-                <SpecTable rows={rows} />
+              <div className="mt-7 grid gap-9">
+                {groups.map((g) => (
+                  <div key={g.title}>
+                    <h3 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-steel-500">
+                      {g.title}
+                    </h3>
+                    <div className="mt-4">
+                      <SpecTable rows={g.rows} />
+                    </div>
+                  </div>
+                ))}
               </div>
-              {rows.length <= 1 && (
+              {groups.length <= 1 && (
                 <EditorNote>
                   Реквизиты заполняются в файле <code className="font-mono text-[12px]">content/company.ts</code>.
                   Незаполненные поля на сайт не выводятся.

@@ -53,7 +53,10 @@ export function organizationJsonLd() {
   if (isFilled(company.inn)) data.taxID = company.inn;
 
   const address: Record<string, string> = { '@type': 'PostalAddress', addressCountry: 'RU' };
-  if (isFilled(company.addressOffice)) address.streetAddress = company.addressOffice;
+  if (isFilled(company.street)) address.streetAddress = company.street;
+  if (isFilled(company.city)) address.addressLocality = company.city;
+  if (isFilled(company.region)) address.addressRegion = company.region;
+  if (isFilled(company.postalCode)) address.postalCode = company.postalCode;
   if (Object.keys(address).length > 2) data.address = address;
 
   return data;

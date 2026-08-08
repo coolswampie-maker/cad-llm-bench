@@ -184,8 +184,8 @@ export default function ContactsPage() {
         </Container>
       </Section>
 
-      {/* ─── Карта. Без подтверждённых координат секция не выводится ─── */}
-      {(hasCoords || showEditorHints) && (
+      {/* ─── Карта. Строится по координатам, иначе по адресу офиса ─── */}
+      {(hasCoords || isFilled(company.addressOffice)) && (
         <Section tone="muted">
           <Container>
             <SectionHead eyebrow="Расположение" title="Как нас найти" />
@@ -200,42 +200,45 @@ export default function ContactsPage() {
 }
 
 /**
- * Карта подключается после подтверждения адреса.
- * Используется конструктор Яндекс Карт: он отдаёт готовый iframe,
- * который работает на статическом сайте без ключа API.
+ * Карта Яндекса без ключа API — обычный iframe, работает на статике.
+ *
+ * Точные координаты необязательны: если их нет, карта строится поиском
+ * по адресу офиса. Это заметно практичнее — адрес уже известен, а метку
+ * при необходимости можно уточнить координатами позже.
  */
 function MapBlock() {
   const address = isFilled(company.addressOffice) ? company.addressOffice : null;
 
-  if (!hasCoords) {
+  let src: string | null = null;
+  if (hasCoords) {
+    const [lat, lon] = company.mapCenter;
+    src = `https://yandex.ru/map-widget/v1/?ll=${lon}%2C${lat}&z=17&pt=${lon},${lat},pm2rdm`;
+  } else if (address) {
+    src = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent(address)}&z=17`;
+  }
+
+  if (!src) {
     return (
       <div className="hatch flex min-h-[280px] items-center justify-center border border-steel-200 bg-white p-8">
-        <div className="max-w-md text-center">
-          <p className="text-[15px] font-medium text-ink-900">Карта подключается после подтверждения адреса</p>
-          <p className="mt-2 text-sm leading-relaxed text-steel-500">
-            Администратору: создайте карту в конструкторе Яндекс Карт
-            (yandex.ru/map-constructor), затем укажите координаты в поле
-            <code className="mx-1 font-mono text-[12px]">mapCenter</code>
-            файла <code className="font-mono text-[12px]">content/company.ts</code>.
-          </p>
-          {address && <p className="mt-4 text-[15px] text-ink-800">{address}</p>}
-        </div>
+        <p className="max-w-md text-center text-[15px] text-steel-500">
+          Карта появится после указания адреса офиса.
+        </p>
       </div>
     );
   }
 
-  const [lat, lon] = company.mapCenter;
-  const src = `https://yandex.ru/map-widget/v1/?ll=${lon}%2C${lat}&z=16&pt=${lon},${lat},pm2rdm`;
-
   return (
-    <div className="border border-steel-200">
-      <iframe
-        src={src}
-        title="Карта расположения компании"
-        loading="lazy"
-        className="block h-[420px] w-full border-0"
-        allowFullScreen
-      />
+    <div>
+      <div className="border border-steel-200">
+        <iframe
+          src={src}
+          title="Карта расположения компании"
+          loading="lazy"
+          className="block h-[420px] w-full border-0"
+          allowFullScreen
+        />
+      </div>
+      {address && <p className="mt-3 text-[15px] text-ink-800">{address}</p>}
     </div>
   );
 }
